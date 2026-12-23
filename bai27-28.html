@@ -1,0 +1,3181 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tin học 10 · Không gian mô phỏng Python | THPT TRẦN VĂN THÀNH – Lớp 10A1 – Năm học 2025-2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+      :root {
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+        color: #172239;
+        background: #ebe6dc;
+        --accent: #1967e9;
+        --pale: #e2eaf3;
+        --orange: #de5e1d;
+        --gray: #596375;
+        --edge: #d4cfc4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+        color: #1f2a40;
+        background: #ebe6dc;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: none;
+        background: transparent;
+      }
+      .whitespace-nowrap {
+        white-space: nowrap;
+      }
+      #root {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(ellipse at center, #f0ebe2 30%, transparent 86%),
+          radial-gradient(#d8cfbf 1px, transparent 1.35px) 0 0 / 22px 22px;
+      }
+      button,
+      a,
+      select,
+      summary {
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.48;
+      }
+      button:hover:not(:disabled),
+      nav a:hover,
+      .switch:hover {
+        color: var(--orange);
+      }
+      button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      button,
+      nav,
+      .brand,
+      .group,
+      footer,
+      footer span,
+      .topic,
+      .cta,
+      .badge,
+      .eyebrow,
+      .labTitle,
+      .switch,
+      .bar,
+      .bar b,
+      .bar label,
+      .report,
+      h3,
+      .controls,
+      .amount,
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      button {
+        justify-content: center;
+        font-weight: 600;
+      }
+      svg.ico {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+      header {
+        background: #f4f0e8;
+        border-bottom: 1px solid #dbd3c5;
+      }
+      nav,
+      footer {
+        width: min(90%, 1220px);
+        margin: auto;
+        height: 78px;
+      }
+      nav button {
+        margin-left: auto;
+        font-size: 14px;
+        padding: 10px;
+      }
+      .brand {
+        font-size: 22px;
+        letter-spacing: -0.9px;
+        font-weight: 800;
+        gap: 11px;
+      }
+      .brand span {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        background: var(--orange);
+        color: white;
+        border-radius: 12px;
+        box-shadow: inset 0 -3px #ba410524;
+      }
+      .series {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gray);
+        border-left: 1px solid #dededb;
+        padding: 2px 0 2px 21px;
+        margin-left: 13px;
+      }
+      .group {
+        border-radius: 30px;
+        color: #c44d11;
+        background: #fff1e4;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 16px;
+        margin-left: 14px;
+      }
+      .home {
+        width: min(88%, 1096px);
+        margin: auto;
+        padding: clamp(38px, 5vh, 80px) 0 clamp(38px, 4.5vh, 98px);
+      }
+      .intro {
+        text-align: center;
+        margin-bottom: clamp(30px, 4.8vh, 56px);
+      }
+      .eyebrow {
+        color: #dc5816;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2.1px;
+        justify-content: center;
+        font-size: 13px;
+        gap: 13px;
+      }
+      .eyebrow span {
+        width: 32px;
+        height: 2px;
+        background: #fa995d;
+        border-radius: 3px;
+      }
+      h1 {
+        font-size: clamp(34px, 4.4vw, 65px);
+        font-weight: 800;
+        letter-spacing: -0.052em;
+        line-height: 1.24;
+        margin: 14px 0 19px;
+      }
+      em {
+        color: var(--orange);
+        font-style: normal;
+        position: relative;
+      }
+      em svg {
+        position: absolute;
+        width: 100%;
+        bottom: -7px;
+        left: 0;
+        color: #ff9c50;
+      }
+      .intro p {
+        color: var(--gray);
+        font-size: 17px;
+        margin: 0;
+      }
+      .intro strong {
+        font-weight: 600;
+        color: #354159;
+      }
+      .cards,
+      .twins {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      .purple {
+        --accent: #7138d1;
+        --pale: #e8e1f2;
+      }
+      .card {
+        border-radius: 25px;
+        overflow: hidden;
+        background: #f6f3ed;
+        box-shadow:
+          0 9px 26px #4838190e,
+          0 2px 5px #48381908,
+          0 0 0 1px #43351812;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+        display: block;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 33px #392c191c;
+      }
+      .cover {
+        position: relative;
+        overflow: hidden;
+      }
+      .art {
+        width: 100%;
+        display: block;
+        transition: transform 0.5s;
+        filter: brightness(0.93) saturate(0.92);
+      }
+      .card:hover .art {
+        transform: scale(1.035);
+      }
+      .badge {
+        position: absolute;
+        top: 19px;
+        left: 20px;
+        background: #f4f0e8;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 14px;
+        padding: 8px 14px;
+        border-radius: 40px;
+        box-shadow: 0 3px 12px #11264b22;
+        gap: 7px;
+      }
+      .description {
+        padding: 25px 28px 28px;
+      }
+      .topic {
+        font-size: 15px;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .description h2 {
+        margin: 8px 0 24px;
+      }
+      h2 {
+        font-size: clamp(21px, 1.98vw, 28px);
+        font-weight: 750;
+        line-height: 1.35;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .cta,
+      .primary {
+        background: var(--accent);
+        color: white;
+        justify-content: center;
+        border-radius: 13px;
+        font-weight: 600;
+      }
+      .cta {
+        height: 52px;
+        font-size: 16px;
+        gap: 12px;
+      }
+      .cta svg {
+        transition: 0.2s;
+      }
+      .card:hover .cta svg {
+        transform: translateX(5px);
+      }
+      .card:hover .cta,
+      .primary:hover:not(:disabled) {
+        filter: brightness(1.09);
+        color: white;
+      }
+      footer {
+        margin: 0 auto;
+        justify-content: space-between;
+        border-top: 1px solid #e8e2db;
+        font-size: 13px;
+        font-weight: 500;
+        color: #697181;
+        height: 70px;
+      }
+      dialog {
+        margin: auto;
+        max-width: min(92%, 580px);
+        border: none;
+        color: inherit;
+        border-radius: 22px;
+        max-height: 86svh;
+        padding: 0;
+        background: #f6f3ed;
+        box-shadow: 0 20px 60px #111d3644;
+      }
+      dialog::backdrop {
+        background: #111d36aa;
+        backdrop-filter: blur(4px);
+      }
+      article {
+        padding: 30px;
+      }
+      article h3 {
+        margin: 19px 0 6px;
+      }
+      article a {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .close {
+        float: right;
+        padding: 6px;
+        border-radius: 10px;
+      }
+      article p,
+      .lab p {
+        font-size: 14px;
+        color: #556077;
+        line-height: 1.65;
+        margin: 6px 0;
+      }
+      .lab {
+        margin: 0 auto auto;
+        width: min(94%, 1320px);
+        font-size: 14px;
+        padding: 24px 0 40px;
+      }
+      .labTitle {
+        margin-bottom: 20px;
+        gap: 16px;
+      }
+      .labTitle > a,
+      .controls button,
+      .experiment,
+      select {
+        border-radius: 11px;
+        border: 1px solid var(--edge);
+        padding: 11px;
+        background: #f6f3ed;
+      }
+      .switch {
+        margin-left: auto;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      .lab .topic {
+        font-size: 13px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(410px, 1fr);
+        gap: 18px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+      section,
+      details {
+        border-radius: 18px;
+        border: 1px solid var(--edge);
+        background: #f6f3ed;
+        overflow: hidden;
+        box-shadow: 0 3px 12px #17223908;
+      }
+      .panel,
+      .bar,
+      .report,
+      summary {
+        padding: 16px 20px;
+      }
+      .bar,
+      .report,
+      summary {
+        padding-block: 12px;
+      }
+      .bar label,
+      small {
+        margin-left: auto;
+        color: var(--gray);
+        font-size: 12px;
+      }
+      select {
+        padding: 6px 9px;
+        font-weight: 500;
+      }
+      .world {
+        aspect-ratio: 2 / 1;
+        position: relative;
+        background: #89bddc;
+      }
+      .purple .world {
+        background: #6552aa;
+      }
+      .world canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: absolute;
+        inset: 0;
+      }
+      .world small {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 4px 8px;
+        border-radius: 6px;
+        z-index: 2;
+      }
+      .report {
+        justify-content: space-between;
+        font-weight: 600;
+        background: var(--pale);
+        color: var(--accent);
+        font-size: 13px;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+      }
+      h3 > svg,
+      summary > svg {
+        color: var(--accent);
+        width: 20px;
+      }
+      .twins {
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .experiment,
+      .shop {
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .selected {
+        background: var(--pale);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .shop > button {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .shop i {
+        width: 10px;
+        height: 10px;
+        background: #1269ec;
+        border-radius: 4px;
+        display: inline-block;
+      }
+      .shop + .shop i {
+        background: #ff8330;
+      }
+      .amount {
+        margin-top: 10px;
+        gap: 4px;
+      }
+      .amount button {
+        border-radius: 8px;
+        padding: 8px;
+      }
+      .amount svg,
+      .controls svg {
+        width: 17px;
+        height: 17px;
+      }
+      .amount input {
+        width: 42px;
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+        background: #f6f3ed;
+        border: 1px solid var(--edge);
+        font-weight: 600;
+        padding: 5px 0;
+        border-radius: 6px;
+      }
+      .amount .primary {
+        margin-left: 4px;
+      }
+      .shop + .shop .primary {
+        background: #e86515;
+      }
+      summary {
+        font-weight: 600;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary svg:last-child {
+        margin-left: auto;
+        color: inherit;
+        transition: transform 0.2s;
+      }
+      details[open] summary svg:last-child {
+        transform: rotate(180deg);
+      }
+      .lab details p,
+      details pre {
+        margin: 0 20px 12px;
+      }
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        background: #152038;
+        color: #eef4ff;
+        border-radius: 12px;
+        line-height: 1.75;
+        margin: 12px 0;
+        padding: 10px 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      pre div {
+        padding: 0 7px;
+        border-left: 3px solid transparent;
+      }
+      pre small {
+        display: inline-block;
+        width: 24px;
+        text-align: center;
+        margin-right: 6px;
+        color: #8796b1;
+      }
+      .lit {
+        background: #29426b;
+        border-color: #63c6ff;
+      }
+      .controls {
+        gap: 7px;
+      }
+      .controls button {
+        padding: 10px 8px;
+        flex: 1;
+        font-size: 13px;
+      }
+      .controls button:last-child {
+        flex: none;
+        padding: 11px;
+      }
+      .controls .primary {
+        background: var(--accent);
+        border-color: transparent;
+      }
+      .progress {
+        display: flex;
+        gap: 4px;
+        margin: 16px 0 10px;
+      }
+      .progress i {
+        flex: 1;
+        height: 4px;
+        background: var(--edge);
+        border-radius: 4px;
+        display: block;
+      }
+      .progress .on {
+        background: var(--accent);
+      }
+      .map,
+      .inspector {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 8px 15px;
+        background: var(--pale);
+        padding: 14px;
+        border-radius: 10px;
+        margin: 10px 0 14px;
+        font-size: 13px;
+        align-items: center;
+      }
+      .inspector {
+        grid-template-columns: 1fr 1fr;
+      }
+      .map code,
+      .inspector code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      .map svg {
+        width: 20px;
+        height: 16px;
+        color: #9da8bd;
+      }
+      .mapped svg {
+        color: var(--accent);
+        animation: transfer 0.8s ease-out;
+      }
+      .mapped code {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      @keyframes transfer {
+        from {
+          transform: translateX(-16px);
+          opacity: 0;
+        }
+      }
+      .output,
+      details pre {
+        padding: 8px 12px;
+        margin-top: 6px;
+      }
+      .panel > small {
+        display: block;
+        font-weight: 400;
+      }
+      details pre {
+        margin: 0 18px 12px;
+      }
+      @media (min-width: 951px) and (max-height: 810px) {
+        nav {
+          height: 66px;
+        }
+        .home {
+          padding: 30px 0 38px;
+          max-width: 1010px;
+        }
+        .intro {
+          margin-bottom: 29px;
+        }
+        h1 {
+          font-size: 52px;
+          margin: 9px 0 15px;
+        }
+        .description {
+          padding: 20px 24px 23px;
+        }
+        .description h2 {
+          margin: 5px 0 18px;
+          font-size: 25px;
+        }
+        .cta {
+          height: 48px;
+        }
+        footer {
+          height: 56px;
+        }
+      }
+      @media (max-width: 1000px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .lab {
+          max-width: 760px;
+        }
+        .series {
+          display: none;
+        }
+        .cards {
+          gap: 18px;
+        }
+        .description {
+          padding: 19px;
+        }
+        .home {
+          width: 93%;
+        }
+        .description h2 {
+          font-size: 2.23vw;
+        }
+        .intro p {
+          font-size: 15px;
+        }
+        .layout .stack {
+          display: contents;
+        }
+        .layout details {
+          order: 5;
+        }
+        .lab section {
+          min-width: 0;
+        }
+      }
+      @media (max-width: 720px) {
+        nav {
+          height: 65px;
+          width: 91%;
+        }
+        .brand {
+          font-size: 18px;
+          gap: 7px;
+        }
+        .brand span {
+          width: 33px;
+          height: 33px;
+          border-radius: 10px;
+        }
+        .brand svg {
+          width: 22px;
+        }
+        .group,
+        .series {
+          display: none;
+        }
+        nav button {
+          font-size: 13px;
+          padding-right: 0;
+        }
+        .home {
+          width: 91%;
+          max-width: 500px;
+          padding: 36px 0;
+        }
+        .intro {
+          margin-bottom: 27px;
+        }
+        .intro h1 span {
+          white-space: nowrap;
+        }
+        .intro h1 {
+          max-width: 10em;
+        }
+        .eyebrow {
+          font-size: 10px;
+          letter-spacing: 1.6px;
+        }
+        h1 {
+          font-size: clamp(31px, 8.5vw, 44px);
+          text-wrap: balance;
+          margin: 12px auto 19px;
+        }
+        .intro p {
+          font-size: 13px;
+        }
+        .cards,
+        .twins {
+          grid-template-columns: 1fr;
+        }
+        .cards {
+          gap: 23px;
+        }
+        .card {
+          border-radius: 20px;
+        }
+        .description {
+          padding: 18px 19px 20px;
+        }
+        .description h2 {
+          font-size: clamp(17px, 5vw, 24px);
+          margin: 6px 0 16px;
+        }
+        .topic {
+          font-size: 13px;
+        }
+        .cta {
+          height: 45px;
+          font-size: 14px;
+        }
+        .badge {
+          font-size: 12px;
+          top: 13px;
+          left: 13px;
+          padding: 6px 10px;
+        }
+        footer {
+          flex-direction: column;
+          justify-content: center;
+          font-size: 11px;
+          gap: 6px;
+          height: 82px;
+        }
+        .labTitle {
+          gap: 9px;
+        }
+        .labTitle h2 {
+          font-size: 17px;
+        }
+        .labTitle > a {
+          padding: 6px;
+        }
+        .switch {
+          font-size: 12px;
+          gap: 3px;
+        }
+        .labTitle svg {
+          width: 17px;
+        }
+        .lab .topic {
+          font-size: 11px;
+        }
+        .panel,
+        .bar,
+        .report,
+        summary {
+          padding: 12px;
+        }
+        .bar b {
+          font-size: 0;
+          gap: 0;
+        }
+        .bar,
+        .report,
+        .bar label {
+          font-size: 11px;
+          gap: 5px;
+        }
+        .world {
+          aspect-ratio: 1.75;
+        }
+        .world .art {
+          height: 100%;
+          background: #182441;
+        }
+        .map,
+        .inspector {
+          font-size: 12px;
+          gap: 8px;
+          padding: 10px;
+        }
+        pre {
+          font-size: clamp(10px, 2.9vw, 13px);
+        }
+        pre small {
+          width: 13px;
+          font-size: 10px;
+        }
+        .controls button {
+          font-size: 12px;
+          gap: 4px;
+        }
+        .stack,
+        .layout {
+          gap: 10px;
+        }
+        .shop {
+          padding: 9px 12px;
+        }
+        .amount {
+          margin-top: 4px;
+        }
+        .experiment {
+          padding: 9px;
+        }
+        .lab {
+          padding-top: 15px;
+        }
+        .labTitle {
+          margin-bottom: 13px;
+        }
+        .lab p {
+          font-size: 13px;
+        }
+        .lab .experiment {
+          font-size: 12px;
+        }
+        .purple .twins {
+          grid-template-columns: 1fr 1fr;
+        }
+        .experiment svg {
+          flex-shrink: 0;
+        }
+        .lab pre {
+          font-size: clamp(11px, 3vw, 13px);
+        }
+        article {
+          padding: 23px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .school-strip { width:min(90%,1220px); margin:0 auto; padding:0 0 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+      .school-strip strong { font-size:clamp(15px,2vw,24px); color:#172239; }
+      .school-strip span { font-size:13px; color:var(--gray); font-weight:600; }
+      .team-menu { position:relative; flex-shrink:0; z-index:30; }
+      .team-menu summary { display:list-item; list-style:revert; font-size:12px; font-weight:600; padding:6px 9px; color:#c44d11; background:#fff1e4; border-radius:10px; }
+      .team-panel { position:absolute; right:0; top:calc(100% + 8px); width:min(300px,85vw); background:#fffaf2; border:1px solid var(--edge); border-radius:12px; padding:16px; box-shadow:0 10px 28px #17223926; font-size:13px; }
+      .team-panel p { margin:5px 0; } .team-panel ol { margin:8px 0 0; padding-left:24px; } .team-panel li { padding:4px 0; }
+      @media(max-width:720px) { .school-strip { justify-content:center; text-align:center; } .team-menu summary { padding:5px; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        // ===== SVG ICONS (Lucide-compatible inline SVGs) =====
+        function svgIcon(inner, size, sw) {
+          size = size || 18;
+          sw = sw || 2;
+          return (
+            '<svg class="ico" viewBox="0 0 24 24" width="' +
+            size +
+            '" height="' +
+            size +
+            '" fill="none" stroke="currentColor" stroke-width="' +
+            sw +
+            '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            inner +
+            "</svg>"
+          );
+        }
+        var ICONS = {
+          arrowRight: function (s) {
+            return svgIcon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', s);
+          },
+          arrowLeft: function (s) {
+            return svgIcon('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', s);
+          },
+          bookOpen: function (s) {
+            return svgIcon(
+              '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+              s
+            );
+          },
+          users: function (s) {
+            return svgIcon(
+              '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+              s
+            );
+          },
+          codeXml: function (s, sw) {
+            return svgIcon(
+              '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+              s,
+              sw
+            );
+          },
+          box: function (s) {
+            return svgIcon(
+              '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+              s
+            );
+          },
+          braces: function (s, sw) {
+            return svgIcon(
+              '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
+              s,
+              sw
+            );
+          },
+          variable: function (s, sw) {
+            return svgIcon(
+              '<path d="M8 21s-4-3-4-9 4-9 4-9"/><path d="M16 3s4 3 4 9-4 9-4 9"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/>',
+              s,
+              sw
+            );
+          },
+          play: function (s) {
+            return svgIcon('<polygon points="6 3 20 12 6 21 6 3"/>', s);
+          },
+          pause: function (s) {
+            return svgIcon(
+              '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+              s
+            );
+          },
+          skipForward: function (s) {
+            return svgIcon(
+              '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/>',
+              s
+            );
+          },
+          rotateCcw: function (s) {
+            return svgIcon(
+              '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+              s
+            );
+          },
+          minus: function (s) {
+            return svgIcon('<path d="M5 12h14"/>', s);
+          },
+          plus: function (s) {
+            return svgIcon('<path d="M5 12h14"/><path d="M12 5v14"/>', s);
+          },
+          send: function (s) {
+            return svgIcon(
+              '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+              s
+            );
+          },
+          x: function (s) {
+            return svgIcon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', s);
+          },
+          history: function (s) {
+            return svgIcon(
+              '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+              s
+            );
+          },
+          terminal: function (s) {
+            return svgIcon(
+              '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+              s
+            );
+          },
+          layers: function (s) {
+            return svgIcon(
+              '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+              s
+            );
+          },
+          graduationCap: function (s) {
+            return svgIcon(
+              '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+              s
+            );
+          },
+          chevronDown: function (s) {
+            return svgIcon('<path d="m6 9 6 6 6-6"/>', s);
+          },
+          scan: function (s) {
+            return svgIcon(
+              '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>',
+              s
+            );
+          },
+          keyRound: function (s) {
+            return svgIcon(
+              '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
+              s
+            );
+          },
+          cat: function (s) {
+            return svgIcon(
+              '<path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>',
+              s
+            );
+          },
+          lock: function (s) {
+            return svgIcon(
+              '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+              s
+            );
+          },
+          globe: function (s) {
+            return svgIcon(
+              '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+              s
+            );
+          },
+        };
+
+        // ===== LESSON DATA (from src/lessons.ts) =====
+        var titles = [
+          "Xưởng truyền dữ liệu vào hàm",
+          "Học viện biến bí mật",
+        ];
+        var topics = ["Tham số của hàm", "Phạm vi của biến"];
+        var modes = [
+          "Két LOCAL",
+          "Mèo thử LOCAL",
+          "Mèo đọc GLOBAL",
+          "Chìa khóa GLOBAL",
+        ];
+        var areas = [
+          ["Toàn cảnh", "Gian A", "Gian B", "Giao nhận", "Kiểm đếm", "Hàm"],
+          ["Toàn cảnh", "Két LOCAL", "Mèo", "Két GLOBAL", "Chìa khóa"],
+        ];
+        function shipment(id, n) {
+          var shop = "Gian hàng " + (id ? "B" : "A");
+          return {
+            code:
+              'def kiem_dem(ten_gian_hang, so_luong):\n    print("Gian hàng:", ten_gian_hang)\n    print("Số lượng:", so_luong)\n\nkiem_dem("' +
+              shop +
+              '", ' +
+              n +
+              ")",
+            steps: [
+              [
+                1,
+                "Định nghĩa hàm",
+                "Định nghĩa kiem_dem một lần để dùng chung cho cả hai gian hàng. Thân hàm chưa chạy.",
+              ],
+              [
+                1,
+                "Xác định tham số",
+                "ten_gian_hang và so_luong là hai tham số, đóng vai trò như biến trong hàm.",
+              ],
+              [
+                5,
+                "Tiếp nhận đối số",
+                "Trạm giao nhận nhận " +
+                  n +
+                  " sản phẩm từ " +
+                  shop +
+                  ". Hai đối số là chuỗi tên gian và số lượng.",
+              ],
+              [
+                5,
+                "Truyền dữ liệu",
+                "Trạm kiểm đếm xác nhận số lượng. Hai giá trị được gán cho hai tham số theo đúng thứ tự.",
+              ],
+              [
+                2,
+                "Thực hiện xử lý",
+                "Hàm đọc ten_gian_hang và in tên gian. Dòng tiếp theo sẽ in số lượng.",
+              ],
+              [
+                3,
+                "Xuất kết quả",
+                "Hàm đã in cả hai giá trị. Thử thay số lượng hoặc gửi từ gian còn lại mà không sửa định nghĩa hàm.",
+              ],
+            ],
+            output: "Gian hàng: " + shop + "\nSố lượng: " + n,
+          };
+        }
+        var localCode =
+          'def mo_ket():\n    mat_khau = "Bi mat"\n    print(mat_khau)\nmo_ket()';
+        var insideSteps = [
+          [1, "Định nghĩa hàm", "Tên mat_khau chỉ thuộc phạm vi hàm mo_ket."],
+          [4, "Gọi hàm", "Python bắt đầu thực hiện thân hàm."],
+          [
+            2,
+            "Tạo biến cục bộ",
+            "Phép gán tạo mat_khau trong lần gọi này. Két LOCAL mở.",
+          ],
+          [
+            3,
+            "Đọc trong hàm",
+            "Lệnh print tìm thấy mat_khau trong hàm và in giá trị Bi mat.",
+          ],
+          [
+            4,
+            "Hàm kết thúc",
+            "Lần gọi đã kết thúc. Tên cục bộ không được đưa ra ngoài hàm.",
+          ],
+        ];
+        var experiments = [
+          { code: localCode, steps: insideSteps, output: "Bi mat" },
+          {
+            code: localCode + "\nprint(mat_khau)",
+            steps: insideSteps.concat([
+              [
+                5,
+                "Không truy cập được",
+                "Mèo ở ngoài cửa: không có tên mat_khau ở phạm vi ngoài hàm nên lệnh print cuối gây NameError.",
+              ],
+            ]),
+            output: "Bi mat\nNameError: name 'mat_khau' is not defined",
+          },
+          {
+            code: 'thong_bao = "Du lieu toan cuc"\ndef hien_thi():\n    print(thong_bao)\nhien_thi()\nprint(thong_bao)',
+            steps: [
+              [1, "Tạo biến toàn cục", "thong_bao được gán bên ngoài hàm."],
+              [2, "Định nghĩa hàm", "hien_thi không gán lại thong_bao."],
+              [4, "Gọi hàm", "Mèo nhìn qua cửa để theo dõi việc đọc biến."],
+              [
+                3,
+                "Đọc trong hàm",
+                "Không có tên cục bộ cùng tên. Hàm đọc được biến toàn cục mà không cần global.",
+              ],
+              [
+                5,
+                "Đọc ngoài hàm",
+                "Cả hai lần đọc đều cho cùng giá trị. Mèo ở bên ngoài vẫn đọc được thong_bao.",
+              ],
+            ],
+            output: "Du lieu toan cuc\nDu lieu toan cuc",
+          },
+          {
+            code: "dem = 0\ndef tang_dem():\n    global dem\n    dem = dem + 1\ntang_dem()\nprint(dem)",
+            steps: [
+              [
+                1,
+                "Khởi tạo dem",
+                "Gán giá trị 0 cho biến dem ở phạm vi toàn cục.",
+              ],
+              [2, "Định nghĩa hàm", "Hàm tang_dem sẽ tăng giá trị của dem."],
+              [
+                5,
+                "Gọi tang_dem",
+                "Bắt đầu lần gọi hàm. Giá trị dem vẫn là 0.",
+              ],
+              [
+                3,
+                "Nhận diện global",
+                "Khai báo global trong định nghĩa hàm cho biết dem trong hàm là tên toàn cục. Bản thân khai báo không đổi giá trị.",
+              ],
+              [
+                4,
+                "Gán lại biến",
+                "Đọc 0, cộng thêm 1 rồi gán 1 cho biến toàn cục dem.",
+              ],
+              [
+                6,
+                "Kiểm tra ngoài hàm",
+                "Giá trị in ra là 1. Chỉ đọc biến toàn cục thì không cần global; ở đây hàm gán lại nên cần khai báo.",
+              ],
+            ],
+            output: "1",
+          },
+        ];
+        function inspectVar(mode, step) {
+          var isLocal = mode < 2;
+          var key = mode === 3;
+          var active = isLocal ? step === 3 || step === 4 : step > 0;
+          return {
+            local: isLocal,
+            active: active,
+            name: isLocal ? "mat_khau" : key ? "dem" : "thong_bao",
+            value: !active
+              ? "—"
+              : isLocal
+                ? '"Bi mat"'
+                : key
+                  ? step >= 5
+                    ? "1"
+                    : "0"
+                  : '"Du lieu toan cuc"',
+            position: isLocal ? "mo_ket() · dòng 2" : "Ngoài hàm · dòng 1",
+            access: active
+              ? isLocal
+                ? "Chỉ trong mo_ket"
+                : "Đọc được trong ví dụ"
+              : step >= 5
+                ? "Hết phạm vi"
+                : "Chưa gán",
+          };
+        }
+
+        // ===== README / GUIDE MARKDOWN =====
+        var GUIDE_MD = [
+          "# Tin học 10 – THPT TRẦN VĂN THÀNH – Lớp 10A1 – Năm học 2025-2026",
+          "",
+          "## Sử dụng và bàn giao",
+          "",
+          "Mở tệp HTML bằng Chrome/Edge/Firefox hiện đại. Tệp tự chứa mã giao diện, CSS và dữ liệu bài học. Bật tăng tốc phần cứng nếu muốn xem 3D; bật Giảm hiệu ứng nếu máy chậm. Nếu không có WebGL, hình tĩnh 2D thay cho cảnh, bảng dữ liệu và nút mô phỏng vẫn dùng được.",
+          "",
+          "## Kịch bản thuyết trình",
+          "",
+          '- Mở đầu: "Chúng em là Nhóm 6 – Lớp 10A1 – Năm học 2025-2026, Trường THPT Trần Văn Thành. Hôm nay chúng ta sẽ xem dữ liệu đi vào hàm thế nào và một tên biến dùng được ở đâu."',
+          '- Xưởng (Bài 27): Chỉ dòng `def`, đọc hai tên tham số. Gửi A với 20; dừng ở lời gọi và hỏi đâu là đối số. So sánh B với 35. Khi trình diễn trực tiếp, nhập A với 50 rồi mở lịch sử. Hỏi cả lớp: "Điều gì không đổi sau ba lần gọi?" Đáp án: định nghĩa hàm.',
+          "- Học viện (Bài 28): Mở LOCAL, quan sát mat_khau xuất hiện rồi hết phạm vi. Mèo thử đọc ngoài hàm và gặp NameError sau khi chương trình đã in Bi mat trong hàm. Đổi GLOBAL: cùng một thông báo được in hai lần, không có khai báo global. Dùng chìa khóa, chỉ khai báo và phép gán riêng biệt: dem đổi từ 0 sang 1 tại phép gán.",
+          "- Kết: mời bạn giải thích vì sao không cần global để chỉ đọc thông báo. Nêu giới hạn mô phỏng và nguồn.",
+          "",
+          "## Nguồn tham khảo",
+          "",
+          "- SGK Tin học 10 – Kết nối tri thức với cuộc sống (Bài 27 & 28).",
+          "- HOC247 Bài 27: https://hoc247.net/tin-hoc-10/bai-27-tham-so-cua-ham-l12267.html",
+          "- VietJack Bài 28: https://www.vietjack.com/tin-hoc-10-kn/ly-thuyet-bai-28-pham-vi-cua-bien.jsp",
+        ].join("\n");
+
+        // ===== VECTOR ART (from src/Art.tsx) =====
+        function gradSvg(id, c, h) {
+          var a = c.split(" ");
+          var stops = a
+            .map(function (v, i) {
+              return (
+                '<stop offset="' +
+                i / (a.length - 1) +
+                '" stop-color="#' +
+                v +
+                '"/>'
+              );
+            })
+            .join("");
+          return (
+            '<linearGradient id="' +
+            id +
+            '" x2="' +
+            (h ? 1 : 0) +
+            '" y2="' +
+            (h ? 0 : 1) +
+            '">' +
+            stops +
+            "</linearGradient>"
+          );
+        }
+        function timesStr(n, f) {
+          var out = "";
+          for (var i = 0; i < n; i++) out += "<g>" + f(i) + "</g>";
+          return out;
+        }
+        function parcelSvg(x, y, s) {
+          s = s == null ? 1 : s;
+          return (
+            '<g transform="translate(' +
+            x +
+            " " +
+            y +
+            ") scale(" +
+            s +
+            ')">' +
+            '<ellipse rx="45" ry="10" cy="2" fill="#001642" opacity=".4"/>' +
+            '<path fill="url(#card)" d="M-36 -47L9 -40V7L-36 0Z"/>' +
+            '<path fill="#bc591f" d="M9 -40L36 -50V-4L9 7Z"/>' +
+            '<path d="M-36 -47L-10 -57L36 -50L9 -40" fill="#ffda8e"/>' +
+            '<path fill="#fff1ba" d="M-19 -44L6 -55L18 -53L-8 -42V-27L-19 -29Z"/>' +
+            '<path fill="#84411b" d="M20 -44v14l7 -3v-14"/>' +
+            '<path d="M-30 -19l15 2v11l-15 -2" fill="#fff9df"/>' +
+            '<path d="M-28 -17l10 1m-10 3l6 1" stroke="#714c37"/>' +
+            '<path d="M-4 -5v-7m6 8v-7" stroke="#7f4523" stroke-width="2"/>' +
+            "</g>"
+          );
+        }
+        function factoryArt() {
+          var defs =
+            "<defs>" +
+            gradSvg("sky", "51baff b0ebff ffffff") +
+            gradSvg("card", "ffbb50 ff8524") +
+            gradSvg("metal", "ffffff d3eafa 90b4de") +
+            gradSvg("blue", "308cff 0852ce 052e81") +
+            gradSvg("roller", "123270 85bdef e2f9ff 669cce 173465", true) +
+            gradSvg("screen", "071840 105297") +
+            "</defs>";
+          var clouds = timesStr(7, function (i) {
+            return (
+              '<path transform="translate(' +
+              (i * 108 - 60) +
+              " " +
+              (85 + Math.sin(i * 9) * 39) +
+              ") scale(" +
+              (i % 2 ? 0.6 : 1) +
+              ')" fill="#fff" opacity=".86" d="M0 0q4 -12 29 -11q17 -37 44 -10q27 -8 32 10q31 1 39 11Z"/>'
+            );
+          });
+          var towers = timesStr(26, function (i) {
+            return (
+              '<g transform="translate(' +
+              (i * 25 - 8) +
+              " " +
+              (120 + 36 * Math.sin(7 * i)) +
+              ')"><rect width="23" height="140" fill="#60a9e5"/><rect width="16" height="140" fill="#9cdaff"/><path d="M6 0v-17m-3 24h10m-10 8h10m-10 8h10" stroke="#e7fcff" stroke-width="3"/></g>'
+            );
+          });
+          var shops = [0, 1]
+            .map(function (i) {
+              var tx = i ? 449 : -26;
+              var ty = i ? 99 : 110;
+              return (
+                '<g transform="translate(' +
+                tx +
+                " " +
+                ty +
+                ')">' +
+                '<rect x="18" y="-15" width="126" height="32" rx="6" fill="#4468a1"/>' +
+                '<rect width="175" height="157" rx="9" fill="url(#metal)"/>' +
+                '<rect y="14" width="175" height="52" fill="' +
+                (i ? "url(#card)" : "url(#blue)") +
+                '"/>' +
+                '<path d="M4 21h42m70 0h54M5 58h165" stroke="white" opacity=".65" stroke-width="3"/>' +
+                '<text x="84" y="55" text-anchor="middle" font-family="Arial" font-weight="900" font-size="41" fill="white">' +
+                (i ? "B" : "A") +
+                "</text>" +
+                '<rect x="22" y="72" width="130" height="84" rx="5" fill="#133461"/>' +
+                timesStr(5, function (n) {
+                  return (
+                    '<rect x="26" y="' +
+                    (75 + n * 7) +
+                    '" width="122" height="5" fill="#506ea8"/>'
+                  );
+                }) +
+                "</g>"
+              );
+            })
+            .join("");
+          var lamps = [11, 253]
+            .map(function (x) {
+              return (
+                '<g><rect x="' +
+                x +
+                '" y="118" width="14" height="64" rx="6" fill="#28588e"/><rect x="' +
+                (x + 3) +
+                '" y="122" width="8" height="41" rx="4" fill="#55faff"/><rect x="' +
+                (x - 9) +
+                '" y="188" width="30" height="14" fill="#ff972a"/></g>'
+              );
+            })
+            .join("");
+          var rollers = timesStr(14, function (i) {
+            var t = Math.pow(i / 14, 1.6);
+            return (
+              '<path d="M' +
+              (211 - t * 271) +
+              " " +
+              (201 + t * 110) +
+              "h" +
+              (150 + 583 * t) +
+              '" stroke="#86b4e3" stroke-width="' +
+              (2 + t * 9) +
+              '" stroke-linecap="round"/>'
+            );
+          });
+          return (
+            defs +
+            '<rect width="600" height="300" fill="url(#sky)"/>' +
+            clouds +
+            towers +
+            '<path d="M-12 79H60Q90 79 90 109V230M610 66H543Q510 66 510 99V210" fill="none" stroke="#2667ac" stroke-width="23"/>' +
+            '<path d="M-12 74H60Q90 74 90 109V230M610 61H543Q510 61 510 99V210" fill="none" stroke="#d8f5ff" stroke-width="10"/>' +
+            shops +
+            '<g transform="translate(143 0)">' +
+            '<path d="M44 115V42h28V19h8v23h11v73M218 104V36h24v68" fill="url(#metal)"/>' +
+            '<rect x="70" y="15" width="12" height="8" rx="4" fill="orange"/>' +
+            '<rect x="45" y="49" width="235" height="164" rx="13" fill="url(#blue)"/>' +
+            '<path d="M0 225V99L25 69H276L304 94V225Z" fill="#3767a6"/>' +
+            '<path d="M0 225V99L24 69H253L278 95V225Z" fill="url(#metal)"/>' +
+            '<path d="M33 223V126L54 104H224L247 126V223" fill="url(#blue)"/>' +
+            '<path d="M54 225V138L70 122H210L226 138V225" fill="url(#screen)" stroke="#5cf6ff" stroke-width="5"/>' +
+            '<path d="M68 209V145L80 133H198L212 145V210M79 209V151L88 143H189L200 151V209" fill="none" stroke="#3478b3" stroke-width="4"/>' +
+            '<rect x="82" y="53" width="116" height="60" rx="10" fill="#1e519b"/>' +
+            '<rect x="87" y="57" width="106" height="49" rx="7" fill="#071f50" stroke="#62ddff" stroke-width="2"/>' +
+            '<text font-family="Arial" font-weight="bold" font-size="41" font-style="italic" x="139" y="94" fill="#77faff" text-anchor="middle">f(x)</text>' +
+            lamps +
+            "</g>" +
+            '<path d="M0 218H600V300H0" fill="#224c8b"/>' +
+            '<path d="M0 220L207 195H355L600 232V300H0" fill="#4787d0"/>' +
+            parcelSvg(54, 233, 0.85) +
+            parcelSvg(544, 231, 1) +
+            parcelSvg(586, 246, 0.72) +
+            '<path d="M-80 322L215 198H358L701 322" fill="#0c295c" stroke="#3574b1" stroke-width="12"/>' +
+            rollers +
+            '<path d="M-70 319L211 201M359 201L676 319" stroke="url(#blue)" stroke-width="22"/>' +
+            '<path d="M-70 311L211 197M359 197L676 311" stroke="#e1faff" stroke-width="6"/>' +
+            parcelSvg(286, 201, 0.74) +
+            parcelSvg(367, 237, 1.05) +
+            parcelSvg(214, 274, 1.45) +
+            parcelSvg(465, 315, 1.45)
+          );
+        }
+        function academyArt() {
+          var defs =
+            "<defs>" +
+            gradSvg("night", "312083 8156dc f5a5ec 8055c0") +
+            gradSvg("gold", "ffe77c ffc438 ce640e fff398") +
+            gradSvg("stone", "664799 382369 180d39", true) +
+            gradSvg("fur", "4a3375 17132f 100d21") +
+            gradSvg("safe", "9783d9 584490 291d54") +
+            '<radialGradient id="aura"><stop stop-color="#ffe485"/><stop offset="1" stop-color="#ffc54b" stop-opacity="0"/></radialGradient>' +
+            "</defs>";
+          var stars = timesStr(86, function (i) {
+            return (
+              '<circle cx="' +
+              ((i * 173) % 600) +
+              '" cy="' +
+              ((i * 47) % 174) +
+              '" r="' +
+              ((i % 3) * 0.6 + 0.4) +
+              '" fill="white"/>'
+            );
+          });
+          var castles = timesStr(12, function (i) {
+            var x = i * 46 + 27;
+            var y = i === 5 ? 98 : 139 + 24 * Math.sin(i * 21);
+            var wins = timesStr(6, function (j) {
+              return (
+                '<rect x="' +
+                ((j % 2) * 16 - 10) +
+                '" y="' +
+                (10 + Math.floor(j / 2) * 24) +
+                '" width="5" height="12" rx="3" fill="#ffdf98"/>'
+              );
+            });
+            return (
+              '<g transform="translate(' +
+              x +
+              " " +
+              y +
+              ')"><path d="M-21 120V0H21V120" fill="#5942a0"/><path d="M-27 0L0 -62L27 0" fill="#352373"/><path d="M0 -60v-16l20 5l-20 4" fill="#ec9ced" stroke="#573298"/>' +
+              wins +
+              "</g>"
+            );
+          });
+          var floorLines = timesStr(9, function (i) {
+            return (
+              '<path d="M300 170L' +
+              (i * 156 - 320) +
+              ' 310" stroke="#291957" stroke-width="2"/>'
+            );
+          });
+          var arches = [0, 1]
+            .map(function (i) {
+              var tr = i ? ' transform="translate(600 0) scale(-1 1)"' : "";
+              var caps = timesStr(4, function (n) {
+                return (
+                  '<rect x="' +
+                  (72 + n * 3) +
+                  '" y="' +
+                  (53 + n * 10) +
+                  '" width="' +
+                  (72 - n * 6) +
+                  '" height="10" rx="3" fill="' +
+                  (n === 2 ? "url(#gold)" : "url(#safe)") +
+                  '"/>'
+                );
+              });
+              return (
+                "<g" +
+                tr +
+                ">" +
+                '<path d="M0 0H249Q145 31 132 128V222H0Z" fill="#211344"/>' +
+                '<path d="M148 164Q130 28 265 -8" fill="none" stroke="#724ca6" stroke-width="15"/>' +
+                '<path d="M157 155Q142 27 276 -6" fill="none" stroke="#f1ac65" stroke-width="3"/>' +
+                '<rect x="79" y="64" width="58" height="157" fill="url(#stone)"/>' +
+                caps +
+                '<path d="M39 0V90" stroke="#df9a50" stroke-width="3"/>' +
+                '<circle cx="39" cy="111" r="62" fill="url(#aura)"/>' +
+                '<path d="M23 97L39 83L55 97L50 130H28Z" fill="#ffd246" stroke="#883e24" stroke-width="5"/>' +
+                '<rect x="34" y="98" width="10" height="27" fill="#fff9bf"/>' +
+                "</g>"
+              );
+            })
+            .join("");
+          var vaults = [0, 1]
+            .map(function (i) {
+              var hinges = timesStr(2, function (n) {
+                return (
+                  '<rect x="' +
+                  (i ? 138 : 0) +
+                  '" y="' +
+                  (26 + n * 58) +
+                  '" width="18" height="28" rx="5" fill="url(#gold)"/>'
+                );
+              });
+              var spokes = timesStr(6, function (n) {
+                return (
+                  '<rect transform="rotate(' +
+                  n * 60 +
+                  ')" x="-4" y="-25" width="8" height="25" rx="4" fill="#ffd164"/>'
+                );
+              });
+              return (
+                '<g transform="translate(' +
+                (i ? 412 : 25) +
+                " 151) rotate(" +
+                (i ? 4 : -4) +
+                ' 80 65)">' +
+                '<ellipse cx="81" cy="130" rx="105" ry="14" fill="#140e36" opacity=".6"/>' +
+                '<rect x="' +
+                (i ? -12 : 14) +
+                '" y="-4" width="154" height="135" rx="18" fill="#20183f" stroke="#bda5ff" stroke-width="3"/>' +
+                '<rect width="154" height="135" rx="16" fill="url(#safe)" stroke="#a088ef" stroke-width="4"/>' +
+                '<rect x="10" y="10" width="134" height="115" rx="10" fill="#211544" stroke="url(#gold)" stroke-width="3"/>' +
+                '<rect x="16" y="16" width="122" height="103" rx="8" fill="url(#stone)"/>' +
+                '<text x="77" y="40" font-family="Georgia" font-weight="bold" text-anchor="middle" font-size="21" fill="#ffdb86">' +
+                (i ? "GLOBAL" : "LOCAL") +
+                "</text>" +
+                hinges +
+                '<g transform="translate(77 80)"><circle r="32" fill="#140d34" stroke="#95613f" stroke-width="3"/><circle r="25" fill="url(#safe)" stroke="url(#gold)" stroke-width="6"/>' +
+                spokes +
+                '<circle r="13" fill="url(#gold)" stroke="#7a3f39" stroke-width="3"/></g></g>'
+              );
+            })
+            .join("");
+          var sparkles = timesStr(16, function (i) {
+            if (i === 2) return "";
+            return (
+              '<path transform="translate(' +
+              ((i * 149) % 600) +
+              " " +
+              ((i * 87) % 283) +
+              ") scale(" +
+              (0.4 + (i % 3) * 0.32) +
+              ')" d="M0 -11L2 -2L9 0L2 2L0 11L-2 2L-9 0L-2 -2Z" fill="#fff6af"/>'
+            );
+          });
+          var catEyes = [-1, 1]
+            .map(function (i) {
+              return (
+                '<g transform="scale(' +
+                i +
+                ' 1)"><path d="M30 -59L46 -76L46 -46" fill="#db7da9"/><ellipse cx="23" cy="-25" rx="15" ry="19" fill="url(#gold)"/><ellipse cx="20" cy="-27" rx="8" ry="16" fill="#100c29"/><circle cx="16" cy="-36" r="5" fill="white"/><path d="M39 -9l26 -5M40 -4l22 3M0 -5q5 10 10 2" stroke="#b898d6" stroke-width="1.5" fill="none"/></g>'
+              );
+            })
+            .join("");
+          return (
+            defs +
+            '<rect width="600" height="300" fill="url(#night)"/>' +
+            '<circle cx="348" cy="67" r="77" fill="url(#aura)" opacity=".45"/>' +
+            '<circle cx="348" cy="67" r="36" fill="#fff8cf"/>' +
+            stars +
+            castles +
+            '<path d="M0 204H600V300H0" fill="url(#safe)"/>' +
+            floorLines +
+            '<path d="M0 230h600M0 263h600" stroke="#382662" stroke-width="3"/>' +
+            arches +
+            vaults +
+            '<g transform="translate(302 211)">' +
+            '<ellipse cy="68" rx="92" ry="12" fill="#140d34" opacity=".65"/>' +
+            '<path d="M22 49Q83 83 83 28Q82 6 68 16" stroke="#201332" stroke-width="16" stroke-linecap="round" fill="none"/>' +
+            '<ellipse cy="27" rx="42" ry="42" fill="url(#fur)"/>' +
+            '<ellipse cx="-20" cy="61" rx="17" ry="11" fill="url(#fur)"/><ellipse cx="20" cy="61" rx="17" ry="11" fill="url(#fur)"/>' +
+            '<path d="M-34 12Q0 37 34 12" fill="none" stroke="#cb3a51" stroke-width="9"/>' +
+            '<circle cy="27" r="10" fill="url(#gold)"/>' +
+            '<g transform="rotate(-6)"><path d="M-50 -33Q-58 -86 -48 -87L-17 -64Q0 -68 17 -64L48 -87Q57 -87 50 -32C70 40 -70 40 -50 -33" fill="url(#fur)" stroke="#b188eb" stroke-width="2"/>' +
+            catEyes +
+            '<path d="M-5 -9h10L0 -4" fill="#ffa5ac"/></g></g>' +
+            '<g transform="translate(430 69) rotate(42)"><circle r="50" fill="url(#aura)"/><path d="M-6 18h12v75H-6v-6h-14V76h7v-6h-9V59h16Z" fill="url(#gold)" stroke="#ffed84" stroke-width="2"/><circle r="18" stroke="#ffbb25" stroke-width="10" fill="none"/><circle r="21" stroke="#fffa9a" stroke-width="3" fill="none"/><rect x="-11" y="24" width="22" height="8" rx="4" fill="url(#gold)"/></g>' +
+            sparkles
+          );
+        }
+        function artSvg(b) {
+          return (
+            '<svg viewBox="0 0 600 300" class="art" aria-hidden="true">' +
+            (b ? academyArt() : factoryArt()) +
+            "</svg>"
+          );
+        }
+
+        // ===== THREE.JS 3D WORLD (r128 compatible) =====
+        var activeWorld = null;
+        function destroyWorld() {
+          if (activeWorld && activeWorld.dispose) {
+            activeWorld.dispose();
+          }
+          activeWorld = null;
+        }
+        function mountWorld(el, getProps) {
+          destroyWorld();
+          if (typeof THREE === "undefined") {
+            el.innerHTML =
+              artSvg(getProps().b) +
+              "<small>Chế độ 2D · Thư viện 3D chưa tải được</small>";
+            return null;
+          }
+          var renderer;
+          try {
+            renderer = new THREE.WebGLRenderer({
+              antialias: true,
+              alpha: false,
+            });
+          } catch (err) {
+            console.warn(err);
+            el.innerHTML =
+              artSvg(getProps().b) +
+              "<small>Chế độ 2D · WebGL không khả dụng</small>";
+            return null;
+          }
+          el.innerHTML = "";
+          var b = getProps().b;
+          var canvas = renderer.domElement;
+          var scene = new THREE.Scene();
+          var camera = new THREE.PerspectiveCamera(30, 2, 0.1, 80);
+          var V = THREE.Vector3;
+          el.appendChild(canvas);
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFShadowMap;
+          scene.background = new THREE.Color(b ? 0x584694 : 0x89bddc);
+          scene.fog = new THREE.FogExp2(
+            b ? 0x463066 : 0x8fc0dd,
+            b ? 0.027 : 0.018
+          );
+          scene.add(
+            new THREE.HemisphereLight(
+              b ? 0xffddff : 0xffffff,
+              b ? 0x654881 : 0x94b5e2,
+              b ? 1.05 : 1.35
+            )
+          );
+          var sun = new THREE.DirectionalLight(
+            b ? 0xffdfac : 0xfff8e9,
+            b ? 1.55 : 1.75
+          );
+          sun.position.set(-4, 9, 6);
+          sun.castShadow = true;
+          Object.assign(sun.shadow.camera, {
+            left: -9,
+            right: 9,
+            bottom: -9,
+            top: 9,
+          });
+          sun.shadow.mapSize.set(1024, 1024);
+          sun.shadow.bias = -0.0005;
+          sun.shadow.normalBias = 0.025;
+          scene.add(sun);
+          var rim = new THREE.DirectionalLight(b ? 0xb48be8 : 0x6db8e6, 1.35);
+          rim.position.set(3, 5, -6);
+          scene.add(rim);
+
+          var dark = b ? "#21152f" : "#102246",
+            metal = b ? "#604691" : "#55739d",
+            gold = "#ffad20",
+            cyan = b ? "#ffcf66" : "#46ecff",
+            white = "#d5dfe8",
+            blue = "#0852d5",
+            purple = "#6546c4",
+            teal = "#067e86",
+            orange = "#ff6a0a";
+
+          var mats = new Map();
+          var geos = new Map();
+
+          function group(parent, x, y, z, id) {
+            var g = new THREE.Group();
+            g.position.set(x || 0, y || 0, z || 0);
+            parent.add(g);
+            g.userData.id = id || 0;
+            return g;
+          }
+          function mesh(g, geo, c, x, y, z) {
+            if (!mats.has(c)) {
+              mats.set(
+                c,
+                c[0] === "!"
+                  ? new THREE.MeshBasicMaterial({ color: c.slice(1) })
+                  : new THREE.MeshStandardMaterial({
+                      color: c,
+                      metalness:
+                        c === gold || c === metal || c === dark ? 0.42 : 0.09,
+                      roughness: c === gold ? 0.24 : 0.52,
+                    })
+              );
+            }
+            var o = new THREE.Mesh(geo, mats.get(c));
+            o.position.set(x, y, z);
+            g.add(o);
+            o.castShadow = c[0] !== "!";
+            o.receiveShadow = true;
+            return o;
+          }
+          function box(g, c, x, y, z, w, h, d) {
+            var k = [w, h, d].join();
+            if (!geos.has(k)) geos.set(k, new THREE.BoxGeometry(w, h, d));
+            return mesh(g, geos.get(k), c, x, y, z);
+          }
+          var sphere = new THREE.SphereGeometry(1, 24, 16);
+          var tube = new THREE.CylinderGeometry(1, 1, 1, 24);
+          function ball(g, c, x, y, z, w, h, d) {
+            var o = mesh(g, sphere, c, x, y, z);
+            o.scale.set(w, h == null ? w : h, d == null ? w : d);
+            return o;
+          }
+          function cyl(g, c, x, y, z, r, h, axis) {
+            var o = mesh(g, tube, c, x, y, z);
+            o.scale.set(r, h, r);
+            if (axis === "z") o.rotation.x = Math.PI / 2;
+            if (axis === "x") o.rotation.z = Math.PI / 2;
+            return o;
+          }
+          function light(x, y, z, c, p) {
+            var l = new THREE.PointLight(c, p == null ? 6 : p, 7);
+            l.position.set(x, y, z);
+            scene.add(l);
+            return l;
+          }
+          function label(g, x, y, z, w, h, str, color, bg) {
+            color = color || white;
+            bg = bg || dark;
+            var cv = document.createElement("canvas");
+            cv.width = 512;
+            cv.height = Math.round((512 * h) / w);
+            var ctx = cv.getContext("2d");
+            var map = new THREE.CanvasTexture(cv);
+            if (THREE.SRGBColorSpace) map.colorSpace = THREE.SRGBColorSpace;
+            else if (THREE.sRGBEncoding) map.encoding = THREE.sRGBEncoding;
+            var o = new THREE.Mesh(
+              new THREE.PlaneGeometry(w, h),
+              new THREE.MeshBasicMaterial({ map: map })
+            );
+            g.add(o);
+            o.position.set(x, y, z);
+            var old = "";
+            function write(s) {
+              if (old === s) return;
+              old = s;
+              ctx.fillStyle = bg;
+              ctx.fillRect(0, 0, 512, cv.height);
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.font = "bold " + cv.height * 0.7 + "px Arial";
+              ctx.fillStyle = color;
+              ctx.fillText(s, 256, cv.height * 0.54, 480);
+              map.needsUpdate = true;
+            }
+            write(str);
+            return write;
+          }
+
+          var root = group(scene);
+          var points = [new V(0, 1.55, 0)];
+          var updates = [];
+
+          box(root, dark, 0, -0.22, -1, 23, 0.4, 17);
+          for (var fx = -5; fx <= 5; fx++) {
+            for (var fz = -4; fz <= 3; fz++) {
+              box(
+                root,
+                (fx + fz) % 2
+                  ? b
+                    ? "#594378"
+                    : "#95afcb"
+                  : b
+                    ? "#392859"
+                    : "#adc6dd",
+                fx * 2,
+                -0.05,
+                fz * 2,
+                1.98,
+                0.1,
+                1.98
+              );
+            }
+          }
+
+          if (!b) {
+            points.push(
+              new V(-4, 1.6, -2),
+              new V(-5, 1.6, 2),
+              new V(-1.45, 1, 0),
+              new V(1, 1.4, 0),
+              new V(4.5, 2.16, 0)
+            );
+            box(root, metal, 0, 3, -5.6, 22, 6, 0.3);
+            for (var wi = -4; wi <= 4; wi++) {
+              var wx = wi * 2.4;
+              box(root, "!#aeeaff", wx, 3.8, -5.42, 2.22, 3, 0.1);
+              box(root, dark, wx + 1.14, 3, -5.2, 0.19, 6, 0.3);
+              for (var wj = 0; wj < 4; wj++)
+                box(root, white, wx, 2.5 + wj * 0.82, -5.3, 2.4, 0.08, 0.1);
+              box(root, white, wx, 1, -5.3, 2.27, 1.9, 0.2);
+              box(root, blue, wx, 0.7, -5.15, 2.3, 0.32, 0.12);
+            }
+            [3.2, 3.55].forEach(function (y) {
+              cyl(root, metal, 0, y, -4.98, 0.16, 19, "x");
+            });
+            for (var pi = -4; pi <= 4; pi++)
+              cyl(root, dark, pi * 2, 3.2, -4.98, 0.21, 0.16, "x");
+            [-3.45, 3.55].forEach(function (z) {
+              box(root, white, 0, 0.012, z, 17, 0.02, 0.12);
+              for (var gx = -7; gx < 8; gx += 0.8)
+                box(root, gold, gx, 0.015, z + 0.16, 0.5, 0.025, 0.1);
+            });
+            function parcel(g, x, y, z) {
+              var a = group(g, x, y, z);
+              box(a, "#d88034", 0, 0.38, 0, 0.8, 0.76, 0.8);
+              box(a, "#ffdb8d", 0, 0.39, 0, 0.17, 0.77, 0.81);
+              box(a, white, -0.21, 0.3, 0.41, 0.26, 0.17, 0.02);
+              for (var bi = 0; bi < 5; bi++)
+                box(a, dark, -0.3 + 0.04 * bi, 0.3, 0.425, 0.018, 0.11, 0.01);
+              return a;
+            }
+            for (var si = 0; si < 6; si++)
+              parcel(
+                root,
+                (si % 3) * 0.88 - 1,
+                0.01 + Math.floor(si / 3) * 0.78,
+                -4
+              );
+            function belt(x, z, len, angle) {
+              var g = group(root, x, 0, z);
+              g.rotation.y = angle;
+              box(g, dark, 0, 0.72, 0, len, 0.44, 1.42);
+              for (var a = -len / 2 + 0.12; a < len / 2; a += 0.255)
+                cyl(g, metal, a, 0.91, 0, 0.12, 1.32, "z");
+              [-1, 1].forEach(function (j) {
+                box(g, blue, 0, 0.85, j * 0.7, len, 0.28, 0.1);
+                box(g, "!" + cyan, 0, 0.9, j * 0.76, len, 0.042, 0.02);
+                for (var k = -len / 2 + 0.32; k < len / 2; k += 1.6)
+                  box(g, dark, k, 0.32, j * 0.58, 0.17, 0.65, 0.17);
+              });
+            }
+            belt(1.5, 0, 6.5, 0);
+            var writes = [];
+            [-1, 1].forEach(function (j) {
+              var c = j === 1 ? orange : blue;
+              belt(-3, j, 3.61, -Math.atan2(-2 * j, 3));
+              var g = group(root, -4.6 - j * 0.56, 0, j * 2, j === 1 ? 2 : 1);
+              g.rotation.y = 0.38;
+              box(g, white, 0, 1.52, -0.3, 2.55, 3.04, 1.72);
+              box(g, c, 0, 1.65, 0.48, 2.25, 2.42, 0.4);
+              box(g, dark, 0, 1.5, 0.71, 1.75, 1.35, 0.15);
+              for (var a = 0; a < 5; a++)
+                box(g, metal, 0, 2.07 - a * 0.105, 0.81, 1.65, 0.082, 0.04);
+              box(g, c, 0, 2.78, 0.53, 2.65, 0.85, 0.64);
+              writes.push(
+                label(
+                  g,
+                  0,
+                  2.79,
+                  0.865,
+                  2.45,
+                  0.68,
+                  j === 1 ? "GIAN B" : "GIAN A",
+                  white,
+                  c
+                )
+              );
+              box(g, white, 0, 0.85, 0.96, 2.2, 0.3, 1.17);
+              parcel(g, 0, 1, 0.96);
+              [-1, 1].forEach(function (k) {
+                box(g, "!" + cyan, k * 0.98, 1.58, 0.72, 0.07, 0.88, 0.04);
+              });
+            });
+            var gate = group(root, 1, 0, 0, 4);
+            var rec = group(root, -1.45, 0, 0, 3);
+            [gate, rec].forEach(function (a) {
+              [-1, 1].forEach(function (j) {
+                box(a, a === gate ? blue : metal, 0, 1.37, j, 0.68, 2.74, 0.4);
+                box(a, "!" + cyan, 0, 1.65, j * 1.21, 0.12, 1.6, 0.04);
+              });
+              box(a, white, 0, 2.77, 0, 0.88, 0.48, 2.5);
+              box(a, dark, 0, 2.77, 1.31, 1.95, 0.59, 0.16);
+            });
+            label(rec, 0, 2.77, 1.4, 1.86, 0.5, "GIAO NHẬN");
+            var counter = label(gate, 0, 2.77, 1.4, 1.82, 0.5, "ĐẾM: 0", cyan);
+            var center = group(root, 4.57, 0, 0, 5);
+            box(center, blue, 0.18, 1.64, 0, 2.67, 3.28, 3.13);
+            box(center, white, 0.05, 1.73, 0, 2.84, 2.39, 3.27);
+            box(center, dark, 0, 1.79, 1.6, 2.44, 1.84, 0.36);
+            label(center, 0, 2.17, 1.795, 2.23, 0.55, "kiem_dem()", cyan);
+            var result = label(center, 0, 1.47, 1.797, 2.17, 0.7, "—", gold);
+            box(center, dark, -1.37, 1.53, 0, 0.06, 1.42, 1.8);
+            cyl(center, metal, 0, 3.4, 0, 1.06, 0.28);
+            cyl(center, "!" + cyan, 0, 3.56, 0, 0.9, 0.09);
+            box(center, blue, 0, 3.93, 0, 1.38, 0.8, 0.42);
+            label(center, 0, 3.92, 0.22, 1.25, 0.68, "f(x)", white, blue);
+            var arrows = [0, 1, 2, 3, 4].map(function (i) {
+              return box(
+                root,
+                "!#fff58b",
+                -1.25 + i * 0.95,
+                0.9,
+                0.78,
+                0.28,
+                0.07,
+                0.04
+              );
+            });
+            var cargo = parcel(root, -4.45, 1.04, -2);
+            var scanLight = light(1, 2, 0, cyan);
+            var stripe = box(gate, "!" + cyan, 0, 2, 0, 0.06, 0.05, 1.7);
+            updates.push(function (p, t, s) {
+              var k = p.step === 3 ? p.tick / 14 : p.step >= 4 ? 1 : 0;
+              arrows.forEach(function (o, i) {
+                o.visible =
+                  p.step >= 3 && p.step < 6 && (p.tick + i * 3) % 15 < 6;
+              });
+              cargo.visible = p.step >= 3 && p.step < 6;
+              cargo.position.lerp(
+                new V(
+                  p.step === 5 ? 2.84 : p.step === 4 ? 1.78 : -4.45 + 3 * k,
+                  1.04,
+                  (p.mode ? 2 : -2) * (1 - k)
+                ),
+                p.step < 3 || (p.step === 3 && p.tick === 0) ? 1 : s
+              );
+              stripe.position.y = p.step === 4 ? 1.86 : 2.42;
+              scanLight.intensity = p.step === 4 ? 8 : 0;
+              counter("ĐẾM: " + p.count);
+              result(
+                p.step === 6 ? (p.mode ? "B" : "A") + " : " + p.n : "—"
+              );
+              writes.forEach(function (f, j) {
+                f(
+                  "GIAN " +
+                    (j ? "B" : "A") +
+                    (j === p.mode && p.step ? " · " + p.n : "")
+                );
+              });
+            });
+          } else {
+            points.push(
+              new V(-3.95, 1.55, 0),
+              new V(0, 1.15, 1.24),
+              new V(3.95, 1.55, 0),
+              new V(1.65, 3.05, 0.74)
+            );
+            box(root, "#261c60", 0, 3, -11, 12, 12, 0.3);
+            ball(root, "!#fff2bf", 0, 1.56, -10.5, 0.91);
+            for (var sti = 0; sti < 33; sti++)
+              ball(
+                root,
+                "!#f4cffb",
+                3.6 * Math.sin(sti * 13),
+                0.25 + (sti % 7) * 0.71,
+                -10.6,
+                0.025 + (sti % 3) * 0.018
+              );
+            [-1, 1].forEach(function (j) {
+              for (var k = 0; k < 4; k++) {
+                cyl(root, gold, j * 1.79, 0.56, -2.7 - k * 2, 0.07, 1.12);
+                ball(root, "!#ffe482", j * 1.79, 1.12, -2.7 - k * 2, 0.15);
+              }
+            });
+            box(root, "#761947", 0, 0.02, -1, 3.72, 0.04, 15);
+            [-1, 1].forEach(function (j) {
+              box(root, gold, 1.72 * j, 0.05, -1, 0.06, 0.02, 15);
+              box(root, metal, j * 5.9, 3, -3, 7, 7, 0.65);
+              for (var k = 0; k < 4; k++) {
+                var x = j * (2.5 + 1.5 * k);
+                box(root, dark, x, 3.5, -2.6, 1.35, 5.4, 0.18);
+                box(root, "!#a480f5", x, 3.5, -2.49, 1.08, 4.9, 0.1);
+                box(root, dark, x, 3, -2.4, 0.07, 6, 0.1);
+                for (var y = 1; y < 6; y += 1.4)
+                  box(root, dark, x, y, -2.4, 1.2, 0.09, 0.12);
+              }
+            });
+            [-10, -6, -2, 3].forEach(function (z) {
+              var r = z === 3 ? 6.95 : 2.12;
+              [-1, 1].forEach(function (j) {
+                var x = j * r;
+                cyl(root, metal, x, 2, z, 0.35, 4);
+                [0.14, 0.37, 3.65, 3.9].forEach(function (y) {
+                  cyl(
+                    root,
+                    y === 0.37 || y === 3.65 ? gold : dark,
+                    x,
+                    y,
+                    z,
+                    0.48,
+                    0.19
+                  );
+                });
+                [1.2, 2.8].forEach(function (y) {
+                  cyl(root, gold, x, y, z, 0.36, 0.055);
+                });
+              });
+              [0, 0.23].forEach(function (u) {
+                mesh(
+                  root,
+                  new THREE.TorusGeometry(
+                    r + u,
+                    u ? 0.055 : 0.28,
+                    10,
+                    40,
+                    Math.PI
+                  ),
+                  u ? gold : metal,
+                  0,
+                  4,
+                  z
+                );
+              });
+            });
+            var doors = [-1, 1].map(function (j) {
+              var a = group(root, j * 1.81, 0, -2);
+              box(a, "#542937", -j * 0.89, 1.95, 0, 1.78, 3.9, 0.17);
+              [0.24, 1.9, 3.6].forEach(function (y) {
+                box(a, gold, -j * 0.89, y, 0.1, 1.72, 0.1, 0.08);
+              });
+              ball(a, gold, -1.5 * j, 1.7, 0.22, 0.12);
+              return a;
+            });
+            [-1, 1].forEach(function (j) {
+              var x = 5.82 * j;
+              cyl(root, gold, x, 3.8, -0.5, 0.04, 4);
+              cyl(root, dark, x, 3.04, -0.5, 0.39, 0.2);
+              cyl(root, "!#ffdc83", x, 2.49, -0.5, 0.29, 1);
+              cyl(root, gold, x, 2, -0.5, 0.36, 0.13);
+              light(x, 2.7, 0, "#ff8f33", 10);
+            });
+            light(0, 3, -4, "#c579ff", 22);
+            var vaults = [-1, 1].map(function (j) {
+              var a = group(root, j * 3.98, 0.03, 0, j < 0 ? 1 : 3);
+              a.rotation.y = -j * 0.18;
+              var c = j < 0 ? purple : teal;
+              box(a, dark, 0, 0.2, 0, 2.94, 0.4, 2.5);
+              box(a, gold, 0, 0.44, 0, 2.75, 0.1, 2.25);
+              box(a, c, 0, 1.74, 0, 2.62, 2.55, 2.12);
+              box(a, dark, 0, 1.66, 1.03, 2.29, 2.07, 0.13);
+              box(a, gold, 0, 3.04, 0, 2.5, 0.14, 2);
+              box(a, dark, 0, 3.38, 0, 2.4, 0.66, 0.37);
+              label(
+                a,
+                0,
+                3.38,
+                0.201,
+                2.29,
+                0.53,
+                j < 0 ? "LOCAL" : "GLOBAL",
+                "#ffdf89"
+              );
+              var door = group(a, j * 1.14, 1.65, 1.17);
+              box(door, gold, -j * 1.14, 0, 0, 2.24, 2.01, 0.24);
+              box(door, c, -j * 1.14, 0, 0.13, 2.08, 1.85, 0.18);
+              cyl(door, dark, -j * 1.14, 0, 0.25, 0.75, 0.18, "z");
+              cyl(door, gold, -j * 1.14, 0, 0.37, 0.23, 0.26, "z");
+              mesh(
+                door,
+                new THREE.TorusGeometry(0.56, 0.075, 12, 40),
+                gold,
+                -j * 1.14,
+                0,
+                0.47
+              );
+              for (var k = 0; k < 3; k++)
+                box(
+                  door,
+                  gold,
+                  -j * 1.14,
+                  0,
+                  0.43,
+                  0.105,
+                  1.24,
+                  0.11
+                ).rotation.z = (k * Math.PI) / 3;
+              [-0.66, 0.66].forEach(function (y) {
+                [-0.86, 0.86].forEach(function (x) {
+                  ball(door, gold, x - j * 1.14, y, 0.24, 0.07);
+                });
+              });
+              var value = label(
+                a,
+                0,
+                1.68,
+                1.112,
+                2.22,
+                0.64,
+                "—",
+                "#ffea88"
+              );
+              return { door: door, value: value };
+            });
+            var cat = group(root, 0, 0.08, 1.32, 2);
+            var head = group(cat, 0, 1.29, 0);
+            var fur = "#1a132b";
+            ball(cat, fur, 0, 0.66, 0, 0.51, 0.68, 0.48);
+            cyl(cat, "#e22640", 0, 0.91, 0, 0.51, 0.15);
+            ball(cat, gold, 0, 0.83, 0.5, 0.115);
+            ball(head, fur, 0, 0.15, 0, 0.79, 0.65, 0.62);
+            var eyes = [];
+            [-1, 1].forEach(function (j) {
+              ball(cat, fur, j * 0.26, 0.17, 0.3, 0.24, 0.18, 0.36);
+              mesh(
+                head,
+                new THREE.ConeGeometry(0.31, 0.74, 4),
+                fur,
+                j * 0.5,
+                0.77,
+                0
+              ).rotation.z = -j * 0.29;
+              mesh(
+                head,
+                new THREE.ConeGeometry(0.16, 0.42, 4),
+                "#e4738d",
+                j * 0.51,
+                0.8,
+                0.16
+              ).rotation.z = -j * 0.29;
+              eyes.push(
+                ball(
+                  head,
+                  "!#ffcc42",
+                  j * 0.31,
+                  0.15,
+                  0.54,
+                  0.175,
+                  0.23,
+                  0.081
+                ),
+                ball(
+                  head,
+                  "#110c1a",
+                  j * 0.29,
+                  0.15,
+                  0.609,
+                  0.074,
+                  0.19,
+                  0.045
+                ),
+                ball(head, "!#ffffff", j * 0.28, 0.24, 0.651, 0.044)
+              );
+              for (var k = 0; k < 3; k++)
+                box(
+                  head,
+                  white,
+                  j * 0.6,
+                  -0.11 + 0.065 * k,
+                  0.47,
+                  0.44,
+                  0.01,
+                  0.014
+                ).rotation.z = j * (k - 1) * 0.16;
+            });
+            ball(head, "#ff8b90", 0, -0.014, 0.617, 0.075, 0.046, 0.032);
+            mesh(
+              cat,
+              new THREE.TubeGeometry(
+                new THREE.CatmullRomCurve3([
+                  new V(0.3, 0.24, 0),
+                  new V(0.94, 0.3, 0),
+                  new V(1.04, 0.89, 0),
+                  new V(0.91, 1, 0),
+                ]),
+                24,
+                0.106,
+                10,
+                false
+              ),
+              fur,
+              0,
+              0,
+              0
+            );
+            var keyObj = group(root, 1.6, 3, 0.75, 4);
+            mesh(
+              keyObj,
+              new THREE.TorusGeometry(0.32, 0.084, 14, 36),
+              gold,
+              0,
+              0.56,
+              0
+            );
+            cyl(keyObj, gold, 0, -0.23, 0, 0.09, 1.04);
+            [-0.68, -0.44].forEach(function (y) {
+              box(keyObj, gold, 0.14, y, 0, 0.34, 0.13, 0.14);
+            });
+            ball(keyObj, "!#ffef85", 0, 0.24, 0, 0.14);
+            keyObj.rotation.z = -0.72;
+            light(1.2, 3.5, 2, "#ffbc3c", 3);
+            updates.push(function (p, t, s) {
+              var v = inspectVar(p.mode, p.step);
+              vaults.forEach(function (vt, i) {
+                vt.door.rotation.y +=
+                  ((i ? 1 : -1) *
+                    (v.active && i === (v.local ? 0 : 1) ? 1.36 : 0) -
+                    vt.door.rotation.y) *
+                  s;
+                vt.value(v.value);
+                doors[i].rotation.y +=
+                  (i ? 1 : -1) * -1.42 * s - doors[i].rotation.y * s;
+              });
+              var peek = (p.mode === 1 || p.mode === 2) && p.step >= 2;
+              cat.position.z += ((peek ? -0.88 : 1.32) - cat.position.z) * s;
+              cat.position.x +=
+                ((peek ? (p.mode === 1 ? -0.83 : 0.83) : 0) - cat.position.x) *
+                s;
+              head.rotation.z =
+                0.08 * Math.sin(t * 2) +
+                (p.mode === 1 && p.step === 6 ? 0.29 : 0);
+              head.rotation.y +=
+                ((p.step ? (p.mode < 2 ? -0.62 : 0.62) : 0.17 * Math.sin(t)) -
+                  head.rotation.y) *
+                s;
+              eyes.forEach(function (o) {
+                o.visible = t === 0 || t % 4 > 0.11;
+              });
+              keyObj.position.y = 3 + 0.09 * Math.sin(2 * t);
+              keyObj.rotation.y +=
+                ((p.mode === 3 && p.step >= 4 ? Math.PI : 0) -
+                  keyObj.rotation.y) *
+                s;
+            });
+          }
+
+          var ray = new THREE.Raycaster();
+          function hit(e) {
+            var rect = canvas.getBoundingClientRect();
+            ray.setFromCamera(
+              new THREE.Vector2(
+                ((e.clientX - rect.left) / rect.width) * 2 - 1,
+                1 - ((e.clientY - rect.top) / rect.height) * 2
+              ),
+              camera
+            );
+            var inter = ray.intersectObject(root, true)[0];
+            var o = inter ? inter.object : null;
+            while (o && !o.userData.id) o = o.parent;
+            return o ? o.userData.id : 0;
+          }
+          canvas.addEventListener("click", function (e) {
+            getProps().object(hit(e));
+          });
+          canvas.addEventListener("mousemove", function (e) {
+            canvas.style.cursor = hit(e) ? "pointer" : "default";
+          });
+
+          var target = points[0].clone();
+          camera.position.set(0, 9, 22);
+          var last = 0,
+            raf = 0,
+            ratio = 0,
+            elapsed = 0,
+            stamp = "",
+            settle = 0;
+
+          function frame(now) {
+            raf = requestAnimationFrame(frame);
+            var p = getProps();
+            var dt = Math.min(0.1, (now - last) / 1000);
+            if (dt < (p.low ? 0.065 : 0.032)) return;
+            last = now;
+            if (!p.low) elapsed += dt;
+            var w = el.clientWidth,
+              h = el.clientHeight;
+            var dpr = p.low ? 1 : Math.min(1.75, window.devicePixelRatio || 1);
+            if (!w || !h) return;
+            var key = [
+              w,
+              h,
+              dpr,
+              p.low,
+              p.mode,
+              p.step,
+              p.focus,
+              p.count,
+              p.n,
+              !b && p.step >= 3 ? p.tick : 0,
+            ].join();
+            if (key !== stamp) {
+              stamp = key;
+              settle = now + 1100;
+            } else if (p.low || (!b && now > settle)) return;
+
+            if (
+              ratio !== dpr ||
+              canvas.width !== Math.floor(w * dpr) ||
+              canvas.height !== Math.floor(h * dpr)
+            ) {
+              ratio = dpr;
+              renderer.setPixelRatio(ratio);
+              renderer.setSize(w, h, false);
+              camera.aspect = w / h;
+              camera.updateProjectionMatrix();
+            }
+            var s = p.low ? 1 : 1 - Math.exp(-dt * 6);
+            var v = points[p.focus] || points[0];
+            var dist =
+              (p.focus
+                ? b
+                  ? p.focus % 2
+                    ? 9.2
+                    : 6.2
+                  : p.focus === 5
+                    ? 10.1
+                    : 8.35
+                : 14.3) * Math.max(1, 1.95 / camera.aspect);
+            target.lerp(v, s);
+            camera.position.lerp(
+              v
+                .clone()
+                .add(
+                  new V(
+                    b ? 0 : p.focus === 1 ? 0.39 : p.focus ? -0.084 : 0.055,
+                    p.focus ? 0.35 : b ? 0.23 : 0.46,
+                    1
+                  ).multiplyScalar(dist)
+                ),
+              s
+            );
+            camera.lookAt(target);
+            updates.forEach(function (f) {
+              f(p, elapsed, s);
+            });
+            renderer.render(scene, camera);
+          }
+          raf = requestAnimationFrame(frame);
+
+          activeWorld = {
+            b: b,
+            dispose: function () {
+              cancelAnimationFrame(raf);
+              if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+              scene.traverse(function (o) {
+                if (o.isMesh) {
+                  if (o.geometry) o.geometry.dispose();
+                  if (o.material) {
+                    if (o.material.map) o.material.map.dispose();
+                    o.material.dispose();
+                  }
+                }
+              });
+              if (sun.shadow) sun.shadow.dispose();
+              renderer.dispose();
+            },
+          };
+          return activeWorld;
+        }
+
+        // ===== APP STATE =====
+        var state = {
+          page: ["#27", "#28"].indexOf(window.location.hash),
+          mode: 0,
+          q: ["20", "35"],
+          step: 0,
+          running: false,
+          focus: 0,
+          low:
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          history: [],
+          tick: 0,
+          timer: null,
+          helpOpen: false,
+          historyOpen: false,
+          knowledgeOpen: false,
+        };
+
+        function stopTimer() {
+          if (state.timer) {
+            clearTimeout(state.timer);
+            state.timer = null;
+          }
+        }
+        function scheduleTick() {
+          stopTimer();
+          if (!state.running || state.page < 0) return;
+          state.timer = setTimeout(function () {
+            if (state.tick >= 14) {
+              advance(true);
+            } else {
+              state.tick += 1;
+              updateLabUI();
+              scheduleTick();
+            }
+          }, 105);
+        }
+        function escapeHtml(s) {
+          return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+        function formatCode(code, line) {
+          return code
+            .split("\n")
+            .map(function (s, i) {
+              var parts = s.split(/("[^"]*"|\b(?:def|global|print|\d+)\b)/g);
+              var inner = parts
+                .map(function (v, j) {
+                  var safe = escapeHtml(v);
+                  if (j % 2) {
+                    var color = v.startsWith('"')
+                      ? "#95e2bf"
+                      : v === "print"
+                        ? "#85caff"
+                        : "#ffc18d";
+                    return '<span style="color:' + color + '">' + safe + "</span>";
+                  }
+                  return "<span>" + safe + "</span>";
+                })
+                .join("");
+              return (
+                '<div class="' +
+                (line === i + 1 ? "lit" : "") +
+                '"><small>' +
+                (i + 1) +
+                "</small>" +
+                inner +
+                "</div>"
+              );
+            })
+            .join("");
+        }
+
+        function getLesson() {
+          var b = state.page === 1;
+          var n = Number(state.q[state.mode]);
+          var lesson = b ? experiments[state.mode] : shipment(state.mode, n);
+          var end = lesson.steps.length;
+          var finished = state.step === end;
+          var locked = state.step > 0 && !finished;
+          var valid = b || (state.q[state.mode] !== "" && n <= 999);
+          var variable = inspectVar(state.mode, state.step);
+          var count =
+            state.step >= 4
+              ? n
+              : state.step === 3
+                ? Math.floor((n * state.tick) / 14)
+                : 0;
+          var current = lesson.steps[state.step - 1] || [
+            0,
+            "Sẵn sàng",
+            b
+              ? "Chọn thí nghiệm rồi nhấn Chạy hoặc Bước tiếp."
+              : "Chọn gian hàng và số lượng rồi nhấn Gửi hoặc Bước tiếp.",
+          ];
+          var output = finished
+            ? lesson.output
+            : state.step >= 4 && b && state.mode !== 3
+              ? lesson.output.split("\n")[0]
+              : !b && state.step === 5
+                ? lesson.output.split("\n")[0]
+                : "Chờ thực hiện…";
+          return {
+            b: b,
+            n: n,
+            lesson: lesson,
+            end: end,
+            finished: finished,
+            locked: locked,
+            valid: valid,
+            variable: variable,
+            count: count,
+            current: current,
+            output: output,
+          };
+        }
+
+        function choose(m) {
+          state.mode = m;
+          state.step = 0;
+          state.running = false;
+          state.tick = 0;
+          stopTimer();
+        }
+        function advance(auto) {
+          var info = getLesson();
+          var next = info.finished ? 1 : state.step + 1;
+          state.step = next;
+          state.tick = 0;
+          state.running = auto && next < info.end;
+          if (!info.b && next === info.end) {
+            var updated = shipment(state.mode, info.n);
+            state.history.unshift(
+              updated.code.split("\n").pop() + "\n" + updated.output
+            );
+          }
+          updateLabUI();
+          if (state.running) scheduleTick();
+          else stopTimer();
+        }
+
+        function worldProps() {
+          var info = getLesson();
+          return {
+            b: info.b,
+            mode: state.mode,
+            n: info.n,
+            step: state.step,
+            count: info.count,
+            focus: state.focus,
+            low: state.low,
+            running: state.running,
+            tick: state.tick,
+            object: function (j) {
+              state.focus = j;
+              var sel = document.getElementById("camera-select");
+              if (sel) sel.value = String(j);
+              var cur = getLesson();
+              if (!cur.locked && j > 0 && (cur.b || j <= 2)) {
+                choose(j - 1);
+                updateLabUI();
+              }
+            },
+          };
+        }
+
+        // ===== RENDER HEADER / FOOTER / DIALOG =====
+        function headerHtml() {
+          return (
+            "<header><nav>" +
+            '<a class="brand" href="#"><span>' +
+            ICONS.codeXml(26, 2.6) +
+            "</span>Tin học 10</a>" +
+            '<span class="series">Kết nối tri thức với cuộc sống</span>' +
+            '<button id="btn-guide" type="button">' +
+            ICONS.bookOpen(19) +
+            "Hướng dẫn</button>" +
+            '<details class="team-menu"><summary>Nhóm 6</summary><div class="team-panel"><strong>Nhóm 6</strong><p>Bài 27 và Bài 28</p><ol><li>Lê Nguyễn Gia Huy</li><li>Bùi Đoan Khang</li><li>Nguyễn Bảo Ngọc</li><li>Đặng Thị Thu Thủy</li><li>Phạm Trọng Phúc</li><li>Trần Thị Mỹ Xuyên</li><li>Lê Thị Kim Ngân</li></ol></div></details>' +
+            '</nav><div class="school-strip"><strong>TRƯỜNG THPT TRẦN VĂN THÀNH</strong><span>Lớp 10A1 · Năm học 2025-2026</span></div></header>'
+          );
+        }
+        function footerHtml() {
+          return (
+            "<footer><span>" +
+            ICONS.graduationCap(19) +
+            "Tin học 10 · Kết nối tri thức với cuộc sống</span>" +
+            "<span>Lớp 10A1 · Năm học 2025-2026</span></footer>"
+          );
+        }
+        function openGuide() {
+          var existing = document.getElementById("guide-dialog");
+          if (existing) existing.remove();
+          var d = document.createElement("dialog");
+          d.id = "guide-dialog";
+          d.innerHTML =
+            "<article>" +
+            '<button class="close" id="btn-close-guide" aria-label="Đóng">' +
+            ICONS.x(20) +
+            "</button>" +
+            "<h2>Hướng dẫn sử dụng</h2>" +
+            "<h3>27 · Tham số của hàm</h3>" +
+            "<p>Nhập 0–999 sản phẩm rồi nhấn Gửi. Theo dõi trạm giao nhận, kiểm đếm và hai cặp đối số → tham số. Gửi lại từ gian khác, mở Lịch sử và so sánh các lần gọi.</p>" +
+            "<h3>28 · Phạm vi của biến</h3>" +
+            "<p>Chọn két, mèo hoặc chìa khóa rồi nhấn Chạy. So sánh việc đọc tên trong và ngoài hàm, sau đó quan sát dem trước và sau phép gán. Cửa và két chỉ là hình ảnh ẩn dụ.</p>" +
+            "<h3>Điều khiển</h3>" +
+            "<p>Dùng Tạm dừng và Bước tiếp để đọc từng dòng. Chạy lại bắt đầu một lượt mới. Chọn góc nhìn để phóng gần, hoặc nhấn vật thể trong cảnh. Bật Giảm hiệu ứng nếu máy chậm.</p>" +
+            "<h3>Nguồn kiến thức</h3>" +
+            '<p>Chủ đề theo SGK Tin học 10 – Kết nối tri thức với cuộc sống. Tham khảo bản tổng hợp <a href="https://hoc247.net/tin-hoc-10/bai-27-tham-so-cua-ham-l12267.html" target="_blank" rel="noreferrer">Bài 27 (HOC247)</a> và <a href="https://www.vietjack.com/tin-hoc-10-kn/ly-thuyet-bai-28-pham-vi-cua-bien.jsp" target="_blank" rel="noreferrer">Bài 28 (VietJack)</a>. Chưa đối chiếu trực tiếp bản SGK của lớp.</p>' +
+            "<p>Tình huống do nhóm xây dựng. Ứng dụng mô phỏng logic Python bằng JavaScript, không thực thi Python.</p>" +
+            "<h3>Tài liệu trình bày</h3>" +
+            '<p><a download="Huong-dan-To-6.md" href="data:text/markdown;charset=utf-8,' +
+            encodeURIComponent(GUIDE_MD) +
+            '">Tải hướng dẫn và kịch bản thuyết trình (MD)</a></p>' +
+            "<p>Video nháp (<code>BM02-nhap.mp4</code>) được giữ trong tệp nén <code>.zip</code> gốc để giữ dung lượng tệp HTML gọn nhẹ.</p>" +
+            "</article>";
+          document.body.appendChild(d);
+          d.addEventListener("cancel", function () {
+            d.remove();
+          });
+          d.addEventListener("click", function (e) {
+            if (e.target === d) d.remove();
+          });
+          d.querySelector("#btn-close-guide").addEventListener(
+            "click",
+            function () {
+              d.remove();
+            }
+          );
+          if (typeof d.showModal === "function") d.showModal();
+          else d.setAttribute("open", "");
+        }
+
+        // ===== RENDER HOME =====
+        function renderHome() {
+          destroyWorld();
+          var cards = titles
+            .map(function (title, i) {
+              var icon = i ? ICONS.variable(21, 2.5) : ICONS.braces(21, 2.5);
+              return (
+                '<a class="card ' +
+                (i ? "purple" : "") +
+                '" href="#' +
+                (27 + i) +
+                '">' +
+                '<div class="cover">' +
+                artSvg(!!i) +
+                '<span class="badge">' +
+                ICONS.box(17) +
+                " Bài " +
+                (27 + i) +
+                "</span></div>" +
+                '<div class="description">' +
+                '<div class="topic">' +
+                icon +
+                topics[i] +
+                "</div>" +
+                "<h2>" +
+                title +
+                "</h2>" +
+                '<div class="cta">Vào mô phỏng ' +
+                ICONS.arrowRight(20) +
+                "</div></div></a>"
+              );
+            })
+            .join("");
+          return (
+            headerHtml() +
+            '<main class="home">' +
+            '<div class="intro">' +
+            '<div class="eyebrow"><span></span>Học liệu tương tác<span></span></div>' +
+            '<h1>Không gian <span class="whitespace-nowrap">mô phỏng</span> <em>Python<svg viewBox="0 0 200 16"><path d="M4 13Q90 -4 195 9Q201 12 193 12Q105 7 4 16Z" fill="currentColor"/></svg></em></h1>' +
+            "<p><strong>THPT TRẦN VĂN THÀNH</strong> · Lớp 10A1 · Năm học 2025-2026</p>" +
+            "</div>" +
+            '<div class="cards">' +
+            cards +
+            "</div>" +
+            "</main>" +
+            footerHtml()
+          );
+        }
+
+        // ===== RENDER LAB (skeleton + dynamic updates without destroying WebGL canvas) =====
+        function renderLabSkeleton() {
+          var i = state.page;
+          var b = i === 1;
+          var options = areas[i]
+            .map(function (a, j) {
+              return (
+                '<option value="' +
+                j +
+                '"' +
+                (state.focus === j ? " selected" : "") +
+                ">" +
+                a +
+                "</option>"
+              );
+            })
+            .join("");
+          return (
+            headerHtml() +
+            '<main class="lab ' +
+            (b ? "purple" : "") +
+            '">' +
+            '<div class="labTitle">' +
+            '<a href="#" aria-label="Trang chủ">' +
+            ICONS.arrowLeft(20) +
+            "</a>" +
+            '<div><div class="topic">Bài ' +
+            (27 + i) +
+            " · " +
+            topics[i] +
+            "</div><h2>" +
+            titles[i] +
+            "</h2></div>" +
+            '<a class="switch" href="' +
+            (b ? "#27" : "#28") +
+            '">Bài ' +
+            (b ? 27 : 28) +
+            " " +
+            ICONS.arrowRight(17) +
+            "</a></div>" +
+            '<div class="layout">' +
+            '<div class="stack">' +
+            "<section>" +
+            '<div class="bar">' +
+            "<b>" +
+            ICONS.scan(18) +
+            " Góc nhìn</b>" +
+            '<select id="camera-select" aria-label="Góc nhìn">' +
+            options +
+            "</select>" +
+            '<label><input id="low-motion" type="checkbox"' +
+            (state.low ? " checked" : "") +
+            "> Giảm hiệu ứng</label>" +
+            "</div>" +
+            '<div class="world" id="world-mount"></div>' +
+            '<div class="report" id="lab-report"></div>' +
+            "</section>" +
+            '<section class="panel">' +
+            "<h3>" +
+            ICONS.layers(20) +
+            (b ? "Chọn thí nghiệm" : "Trạm giao nhận") +
+            "</h3>" +
+            '<div class="twins" id="lab-selector"></div>' +
+            "</section>" +
+            (!b
+              ? '<details id="details-history"><summary>' +
+                ICONS.history(18) +
+                ' <span id="history-title">Lịch sử xử lý (0)</span> ' +
+                ICONS.chevronDown(18) +
+                '</summary><div id="history-body"></div></details>'
+              : "") +
+            '<details id="details-knowledge"><summary>' +
+            ICONS.graduationCap(20) +
+            " Kiến thức trọng tâm " +
+            ICONS.chevronDown(18) +
+            "</summary>" +
+            "<p>" +
+            (b
+              ? "Biến cục bộ trong ví dụ chỉ được dùng trong hàm đã tạo ra nó. Hàm có thể đọc tên toàn cục khi không có tên cục bộ che khuất. Để gán lại tên toàn cục trong hàm, dùng global trước khi sử dụng tên đó."
+              : "Tham số là tên trong định nghĩa hàm. Đối số cung cấp giá trị khi gọi hàm. Trong ví dụ này, mỗi lần gọi cần đúng hai đối số theo thứ tự: tên gian, số lượng.") +
+            "</p>" +
+            "<p>Mở rộng: " +
+            (b
+              ? "NameError là lỗi khi Python không tìm thấy tên trong các phạm vi có thể truy cập."
+              : 'Đối số cũng có thể là một biểu thức, chẳng hạn kiem_dem("Gian hàng A", 10 + 5).') +
+            "</p></details>" +
+            "</div>" +
+            '<div class="stack">' +
+            '<section class="panel">' +
+            "<h3>" +
+            ICONS.terminal(20) +
+            "Mã Python <small>Ví dụ của nhóm</small></h3>" +
+            '<pre id="lab-code"></pre>' +
+            '<div class="controls" id="lab-controls"></div>' +
+            '<div class="progress" id="lab-progress"></div>' +
+            '<div aria-live="polite" id="lab-step-info"></div>' +
+            "</section>" +
+            '<section class="panel">' +
+            "<h3>" +
+            ICONS.braces(20) +
+            (b ? "Theo dõi biến" : "Truyền dữ liệu") +
+            "</h3>" +
+            '<div id="lab-inspector"></div>' +
+            "<strong>Kết quả</strong>" +
+            '<pre class="output" id="lab-output"></pre>' +
+            "<small>Mô phỏng logic Python bằng JavaScript</small>" +
+            "</section>" +
+            "</div></div></main>" +
+            footerHtml()
+          );
+        }
+
+        function updateLabUI() {
+          if (state.page < 0) return;
+          var info = getLesson();
+          var b = info.b;
+
+          // Sync camera & checkbox
+          var sel = document.getElementById("camera-select");
+          if (sel && sel.value !== String(state.focus)) {
+            sel.value = String(state.focus);
+          }
+
+          // Report bar
+          var report = document.getElementById("lab-report");
+          if (report) {
+            report.innerHTML = b
+              ? "<span>LOCAL · " +
+                (info.variable.active && info.variable.local ? "Mở" : "Đóng") +
+                "</span><span>GLOBAL · " +
+                (info.variable.active && !info.variable.local ? "Mở" : "Đóng") +
+                "</span>"
+              : "<span>Giao nhận: " +
+                (state.step >= 3
+                  ? (state.mode ? "B" : "A") + " · " + info.n + " sản phẩm"
+                  : "Đang chờ") +
+                "</span><span>Kiểm đếm: " +
+                info.count +
+                " / " +
+                (info.valid ? info.n : "—") +
+                "</span>";
+          }
+
+          // Selector panel (experiments or shops)
+          var selector = document.getElementById("lab-selector");
+          if (selector) {
+            if (b) {
+              var expIcons = [
+                ICONS.lock(18),
+                ICONS.cat(18),
+                ICONS.globe(18),
+                ICONS.keyRound(18),
+              ];
+              selector.innerHTML = modes
+                .map(function (m, j) {
+                  return (
+                    '<button type="button" data-exp="' +
+                    j +
+                    '" class="experiment ' +
+                    (state.mode === j ? "selected" : "") +
+                    '">' +
+                    expIcons[j] +
+                    m +
+                    "</button>"
+                  );
+                })
+                .join("");
+              selector.querySelectorAll("[data-exp]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  choose(Number(btn.getAttribute("data-exp")));
+                  state.focus = 0;
+                  updateLabUI();
+                });
+              });
+            } else {
+              selector.innerHTML = state.q
+                .map(function (v, j) {
+                  var num = Number(v);
+                  var status =
+                    state.mode === j && state.step
+                      ? info.finished
+                        ? "Đã gửi"
+                        : "Đang gửi"
+                      : "Sẵn sàng";
+                  return (
+                    '<div class="shop ' +
+                    (state.mode === j ? "selected" : "") +
+                    '">' +
+                    '<button type="button" data-shop="' +
+                    j +
+                    '"' +
+                    (info.locked ? " disabled" : "") +
+                    "><i></i>Gian hàng " +
+                    (j ? "B" : "A") +
+                    " <small>" +
+                    status +
+                    "</small></button>" +
+                    '<div class="amount">' +
+                    '<button type="button" aria-label="Giảm" data-dec="' +
+                    j +
+                    '"' +
+                    (info.locked || num - 1 < 0 || num - 1 > 999
+                      ? " disabled"
+                      : "") +
+                    ">" +
+                    ICONS.minus(17) +
+                    "</button>" +
+                    '<input type="text" inputmode="numeric" aria-label="Số lượng ' +
+                    (j ? "B" : "A") +
+                    '" data-qty="' +
+                    j +
+                    '" value="' +
+                    escapeHtml(v) +
+                    '" placeholder="0–999"' +
+                    (info.locked ? " disabled" : "") +
+                    ">" +
+                    '<button type="button" aria-label="Tăng" data-inc="' +
+                    j +
+                    '"' +
+                    (info.locked || num + 1 < 0 || num + 1 > 999
+                      ? " disabled"
+                      : "") +
+                    ">" +
+                    ICONS.plus(17) +
+                    "</button>" +
+                    '<button type="button" class="primary" data-send="' +
+                    j +
+                    '"' +
+                    (info.locked || !v ? " disabled" : "") +
+                    ">" +
+                    ICONS.send(17) +
+                    "Gửi</button>" +
+                    "</div></div>"
+                  );
+                })
+                .join("");
+
+              selector.querySelectorAll("[data-shop]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  choose(Number(btn.getAttribute("data-shop")));
+                  updateLabUI();
+                });
+              });
+              selector.querySelectorAll("[data-dec]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  var j = Number(btn.getAttribute("data-dec"));
+                  choose(j);
+                  state.q[j] = String(Math.max(0, Number(state.q[j]) - 1));
+                  updateLabUI();
+                });
+              });
+              selector.querySelectorAll("[data-inc]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  var j = Number(btn.getAttribute("data-inc"));
+                  choose(j);
+                  state.q[j] = String(Math.min(999, Number(state.q[j]) + 1));
+                  updateLabUI();
+                });
+              });
+              selector.querySelectorAll("[data-qty]").forEach(function (inp) {
+                inp.addEventListener("input", function () {
+                  var j = Number(inp.getAttribute("data-qty"));
+                  var val = inp.value;
+                  if (/^\d{0,3}$/.test(val)) {
+                    choose(j);
+                    state.q[j] = val;
+                    // Re-update code/inspector without stealing input focus
+                    updateCodeAndInspectorOnly();
+                  } else {
+                    inp.value = state.q[j];
+                  }
+                });
+                inp.addEventListener("blur", function () {
+                  var j = Number(inp.getAttribute("data-qty"));
+                  if (state.q[j]) {
+                    state.q[j] = String(Number(state.q[j]));
+                    updateLabUI();
+                  }
+                });
+              });
+              selector.querySelectorAll("[data-send]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  var j = Number(btn.getAttribute("data-send"));
+                  choose(j);
+                  state.step = 1;
+                  state.running = true;
+                  state.focus = 0;
+                  updateLabUI();
+                  scheduleTick();
+                });
+              });
+            }
+          }
+
+          updateCodeAndInspectorOnly();
+
+          // History
+          if (!b) {
+            var hTitle = document.getElementById("history-title");
+            var hBody = document.getElementById("history-body");
+            if (hTitle)
+              hTitle.textContent =
+                "Lịch sử xử lý (" + state.history.length + ")";
+            if (hBody) {
+              hBody.innerHTML = state.history.length
+                ? state.history
+                    .map(function (v, j) {
+                      return (
+                        "<pre>#" +
+                        (state.history.length - j) +
+                        " · " +
+                        escapeHtml(v) +
+                        "</pre>"
+                      );
+                    })
+                    .join("")
+                : "<p>Chưa có lần gọi hoàn tất.</p>";
+            }
+          }
+        }
+
+        function updateCodeAndInspectorOnly() {
+          var info = getLesson();
+          var b = info.b;
+
+          var codeEl = document.getElementById("lab-code");
+          if (codeEl)
+            codeEl.innerHTML = formatCode(info.lesson.code, info.current[0]);
+
+          var controls = document.getElementById("lab-controls");
+          if (controls) {
+            var runLabel = state.running
+              ? "Tạm dừng"
+              : info.finished
+                ? "Chạy lại"
+                : info.locked
+                  ? "Tiếp tục"
+                  : "Chạy";
+            controls.innerHTML =
+              '<button type="button" id="btn-run" class="primary"' +
+              (!info.valid ? " disabled" : "") +
+              ">" +
+              (state.running ? ICONS.pause(17) : ICONS.play(17)) +
+              runLabel +
+              "</button>" +
+              '<button type="button" id="btn-step"' +
+              (!info.valid || info.finished ? " disabled" : "") +
+              ">" +
+              ICONS.skipForward(17) +
+              "Bước tiếp</button>" +
+              '<button type="button" id="btn-reset" title="Đặt lại" aria-label="Đặt lại"' +
+              (!state.step ? " disabled" : "") +
+              ">" +
+              ICONS.rotateCcw(17) +
+              "</button>";
+            controls
+              .querySelector("#btn-run")
+              .addEventListener("click", function () {
+                if (state.running) {
+                  state.running = false;
+                  stopTimer();
+                  updateLabUI();
+                } else if (info.locked) {
+                  state.running = true;
+                  updateLabUI();
+                  scheduleTick();
+                } else {
+                  advance(true);
+                }
+              });
+            controls
+              .querySelector("#btn-step")
+              .addEventListener("click", function () {
+                advance(false);
+              });
+            controls
+              .querySelector("#btn-reset")
+              .addEventListener("click", function () {
+                choose(state.mode);
+                updateLabUI();
+              });
+          }
+
+          var progress = document.getElementById("lab-progress");
+          if (progress) {
+            progress.innerHTML = info.lesson.steps
+              .map(function (_, j) {
+                return '<i class="' + (j < state.step ? "on" : "") + '"></i>';
+              })
+              .join("");
+          }
+
+          var stepInfo = document.getElementById("lab-step-info");
+          if (stepInfo) {
+            stepInfo.innerHTML =
+              "<strong>" +
+              state.step +
+              "/" +
+              info.end +
+              " · " +
+              escapeHtml(info.current[1]) +
+              "</strong><p>" +
+              escapeHtml(info.current[2]) +
+              "</p>";
+          }
+
+          var inspector = document.getElementById("lab-inspector");
+          if (inspector) {
+            if (b) {
+              var v = info.variable;
+              inspector.innerHTML =
+                '<div class="inspector">' +
+                '<b style="color:' +
+                (v.local ? "#6341d3" : "#087a85") +
+                '">' +
+                (v.local ? "LOCAL" : "GLOBAL") +
+                " · " +
+                v.name +
+                "</b>" +
+                "<code>" +
+                escapeHtml(v.value) +
+                "</code>" +
+                "<span>" +
+                escapeHtml(v.position) +
+                "</span>" +
+                "<span>" +
+                escapeHtml(v.access) +
+                "</span>" +
+                "</div>";
+            } else {
+              inspector.innerHTML =
+                '<div class="map ' +
+                (state.step >= 4 ? "mapped" : "") +
+                '">' +
+                "<b>Đối số</b><span></span><b>Tham số</b>" +
+                '<code>"Gian hàng ' +
+                (state.mode ? "B" : "A") +
+                '"</code>' +
+                ICONS.arrowRight(18) +
+                "<code>ten_gian_hang</code>" +
+                "<code>" +
+                (info.valid ? info.n : "—") +
+                "</code>" +
+                ICONS.arrowRight(18) +
+                "<code>so_luong</code>" +
+                "</div>";
+            }
+          }
+
+          var outEl = document.getElementById("lab-output");
+          if (outEl) outEl.textContent = info.output;
+
+          // Update send buttons' disabled state if input becomes empty/invalid
+          if (!b) {
+            document.querySelectorAll("[data-send]").forEach(function (btn) {
+              var j = Number(btn.getAttribute("data-send"));
+              btn.disabled = info.locked || !state.q[j];
+            });
+          }
+        }
+
+        function renderApp() {
+          stopTimer();
+          var root = document.getElementById("root");
+          if (state.page < 0) {
+            root.innerHTML = renderHome();
+          } else {
+            root.innerHTML = renderLabSkeleton();
+            var camSel = document.getElementById("camera-select");
+            if (camSel) {
+              camSel.addEventListener("change", function () {
+                state.focus = Number(camSel.value);
+              });
+            }
+            var lowChk = document.getElementById("low-motion");
+            if (lowChk) {
+              lowChk.addEventListener("change", function () {
+                state.low = lowChk.checked;
+              });
+            }
+            var worldEl = document.getElementById("world-mount");
+            if (worldEl) mountWorld(worldEl, worldProps);
+            updateLabUI();
+          }
+          var guideBtn = document.getElementById("btn-guide");
+          if (guideBtn) guideBtn.addEventListener("click", openGuide);
+        }
+
+        function handleHashChange() {
+          var nextPage = ["#27", "#28"].indexOf(window.location.hash);
+          state.page = nextPage;
+          state.mode = 0;
+          state.step = 0;
+          state.running = false;
+          state.focus = 0;
+          state.tick = 0;
+          renderApp();
+          window.scrollTo(0, 0);
+        }
+
+        window.addEventListener("hashchange", handleHashChange);
+        renderApp();
+      })();
+    </script>
+  <a href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:2147483647;background:#123553;color:white;padding:9px 13px;border:1px solid #fff;border-radius:9px;font:600 13px Arial;text-decoration:none;box-shadow:0 2px 8px #0004">← Kho học liệu</a></body>
+</html>

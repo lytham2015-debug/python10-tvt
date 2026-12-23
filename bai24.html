@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xưởng khám phá xâu kí tự · Bài 24 · Nhóm 4</title>
+<style>
+:root{
+  --bg:#0f1c2e;
+  --panel:#16273d;
+  --panel-2:#1d334f;
+  --ink:#f1f6fb;
+  --muted:#9fb4c9;
+  --accent:#f6b73c;
+  --accent-2:#2ec4b6;
+  --danger:#ef476f;
+  --ok:#06d6a0;
+  --line:#2b4666;
+  --paper:#fff9ec;
+  --wax:#c81d25;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:7px 12px;transition:.15s transform,.15s background,.15s border-color}
+button:hover:not(:disabled){background:#264366;border-color:#4c75a3}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.app{
+  min-height:100vh;
+  display:grid;
+  grid-template-rows:auto minmax(68vh,1fr) auto auto;
+  gap:10px;
+  padding:10px 14px 14px;
+  max-width:1680px;
+  margin:0 auto;
+}
+
+/* Header */
+.topbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(110deg,#132944,#1c4463 58%,#165b63);
+  border:1px solid #35668a;border-radius:14px;padding:9px 16px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-badge{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent);color:#142233;font-weight:900;font-size:18px;box-shadow:0 4px 14px #0004;
+}
+.brand h1{margin:0;font-size:clamp(17px,1.9vw,24px);letter-spacing:.01em}
+.brand .sub{font-size:12px;color:#cde4f2}
+.meta-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{background:#0b1a2b88;border:1px solid #ffffff30;border-radius:999px;padding:5px 11px;font-size:12px;color:#ffe6a7;font-weight:700}
+.pill.muted{color:#dcecf7;font-weight:600}
+
+.group-info{border-radius:14px;padding:8px 14px;color:#ffe6a7}
+.group-info strong,.group-info em{display:block;text-align:center}
+.group-info strong{font-size:16px}
+.group-info em{font-weight:500;color:#dcecf7}
+.group-info ol{margin:5px 0 0;padding-left:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;color:#f1f6fb;font-weight:500}
+@media(max-width:600px){.group-info ol{grid-template-columns:1fr}}
+
+/* Main Stage (>= 70% visual priority) */
+.stage-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 310px;
+  gap:10px;
+  min-height:460px;
+}
+.stage{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  display:flex;flex-direction:column;overflow:hidden;position:relative;
+}
+.stage-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 13px;background:#112033;border-bottom:1px solid var(--line);
+}
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px}
+.mode-btn[aria-pressed="true"]{background:var(--accent);color:#132030;border-color:var(--accent);font-weight:800}
+.stage-caption{font-size:13px;color:#ffe6a7;font-weight:650}
+
+.svg-box{flex:1;min-height:330px;display:flex;background:#0c1826;position:relative}
+.svg-box svg{width:100%;height:100%;display:block}
+
+/* Code & Controls Strip inside Stage bottom */
+.code-strip{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:8px 13px;background:#0b1522;border-top:1px solid var(--line);
+}
+.py-line{
+  font:600 clamp(13px,1.25vw,16px)/1.4 ui-monospace,Consolas,"Courier New",monospace;
+  color:#ffe39f;background:#172b42;border-left:4px solid var(--accent);
+  padding:6px 12px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.py-line .kw{color:#7bdff2}
+.py-line .fn{color:#ffd166}
+.py-line .str{color:#9ef01a}
+.live-out{
+  font:700 13px/1.3 ui-monospace,Consolas,monospace;
+  color:#06d6a0;background:#0e2a29;border:1px solid #1d5c56;border-radius:8px;padding:6px 11px;white-space:nowrap;
+}
+
+/* Right Compact Control Dock */
+.dock{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:11px 12px;display:flex;flex-direction:column;gap:9px;
+}
+.dock h2{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input[type="text"]{
+  width:100%;background:#0e1b2b;border:1px solid var(--line);border-radius:9px;
+  padding:7px 10px;font:700 15px/1.2 ui-monospace,Consolas,monospace;color:#fff;
+}
+.predict-box{
+  background:#112236;border:1px dashed #4a6f96;border-radius:11px;padding:8px 10px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.predict-row{display:flex;gap:6px}
+.predict-row input,.predict-row select{
+  flex:1;min-width:0;background:#0c1826;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:13px;
+}
+.btn-accent{background:var(--accent);color:#132030;border-color:var(--accent);font-weight:800}
+.btn-accent:hover:not(:disabled){background:#ffca5c}
+.btn-danger{background:#3a1624;border-color:#9e2a4b;color:#ffb3c6;font-weight:700}
+.btn-danger:hover:not(:disabled){background:#571d33}
+.transport{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.speed-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.speed-row input{flex:1;accent-color:var(--accent)}
+.feedback-mini{
+  background:#0e1c2d;border-radius:10px;padding:8px 10px;font-size:12.5px;
+  border-left:3px solid var(--accent-2);min-height:54px;
+}
+.feedback-mini.err{border-left-color:var(--danger);background:#291320;color:#ffc9d6}
+.feedback-mini.ok{border-left-color:var(--ok);background:#0f2925;color:#b8f7e4}
+
+/* Bottom Checkpoint Quiz */
+.quiz{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:10px 15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.quiz-q{font-weight:700;font-size:13.5px;color:#ffe6a7}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:7px}
+.quiz-opts button.right{background:#0f5132;border-color:var(--ok);color:#d1fae5}
+.quiz-opts button.wrong{background:#641220;border-color:var(--danger);color:#ffe5ec}
+.quiz-res{font-size:13px;font-weight:650;color:var(--muted)}
+
+/* SVG animations */
+@keyframes shakeCard{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  20%{transform:translate(-7px,0) rotate(-2deg)}
+  40%{transform:translate(7px,0) rotate(2deg)}
+  60%{transform:translate(-5px,0) rotate(-1.5deg)}
+  80%{transform:translate(5px,0) rotate(1.5deg)}
+}
+.shaking{animation:shakeCard .42s ease-in-out 2}
+@keyframes sealDrop{
+  0%{transform:translateY(-46px) scale(1.45);opacity:0}
+  70%{transform:translateY(3px) scale(.96);opacity:1}
+  100%{transform:translateY(0) scale(1);opacity:1}
+}
+.seal-slam{animation:sealDrop .32s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes pulseBeam{
+  0%,100%{opacity:.22}
+  50%{opacity:.65}
+}
+.beam-pulse{animation:pulseBeam .9s ease-in-out infinite}
+
+@media(max-width:1020px){
+  .stage-wrap{grid-template-columns:1fr}
+  .dock{order:2}
+}
+
+/* Balanced two-column header only */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:16px;padding:14px 20px}
+.topbar .brand{justify-content:center;text-align:center;min-width:0}
+.topbar .brand-badge{flex-shrink:0}
+.topbar .school-name{font-size:clamp(18px,2vw,30px);font-weight:900;color:#ffe6a7;line-height:1.2}
+.topbar .brand h1{font-size:clamp(23px,2.6vw,40px);line-height:1.2;margin:5px 0}
+.topbar .simulation-title{font-size:clamp(19px,2.2vw,32px);font-weight:900;color:#7bdff2;line-height:1.2}
+.topbar .workshop-name{font-size:15px;font-weight:700;margin-top:5px}
+.topbar .meta-pills{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:0;border-left:1px solid #ffffff30;padding-left:16px}
+.topbar .group-info{width:100%;max-width:620px;padding:8px 12px}
+.topbar .group-info strong{font-size:22px;text-transform:uppercase}
+.topbar .group-info em{font-size:14px}
+.topbar .group-info ol{font-size:clamp(12px,1.05vw,16px);column-gap:24px;row-gap:3px;line-height:1.35}
+@media(max-width:760px){.topbar{grid-template-columns:1fr}.topbar .meta-pills{border-left:0;border-top:1px solid #ffffff30;padding:10px 0 0}.topbar .brand-badge{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">s[i]</div>
+      <div>
+        <div class="school-name">TRƯỜNG THPT TRẦN VĂN THÀNH</div>
+        <h1>BÀI 24: XÂU KÍ TỰ</h1>
+        <div class="simulation-title">MÔ PHỎNG TRỰC QUAN</div>
+        <div class="workshop-name">Xưởng khám phá xâu kí tự</div>
+        <div class="sub">Tin học 10 (KNTT) · Bưu điện trung tâm</div>
+      </div>
+    </div>
+    <div class="meta-pills">
+      <div class="pill group-info">
+        <strong>Nhóm 4</strong>
+        <em>Lớp 10A1 · Năm học 2025-2026</em>
+        <ol><li>Trần Thị Quỳnh Như</li><li>Trương Nguyễn Nhựt Phi</li><li>Trần Bảo Duy</li><li>Nguyễn Hồ Hoàng Oanh</li><li>Đặng Ánh Mai</li><li>Trần Ngọc Anh</li><li>Bùi Lê Thiên Ân</li></ol>
+      </div>
+      <button id="muteBtn" aria-pressed="false">🔊 Âm thanh: Bật</button>
+    </div>
+  </header>
+
+  <section class="stage-wrap" aria-label="Sân khấu mô phỏng và bảng điều khiển">
+    <div class="stage">
+      <div class="stage-head">
+        <div class="mode-bar" role="group" aria-label="Chế độ mô phỏng">
+          <button class="mode-btn" data-mode="len" aria-pressed="true">1. Đo độ dài len()</button>
+          <button class="mode-btn" data-mode="scan" aria-pressed="false">2. Duyệt s[i]</button>
+          <button class="mode-btn" data-mode="immutable" aria-pressed="false">3. Bất biến (Sửa thử)</button>
+          <button class="mode-btn" data-mode="filter" aria-pressed="false">4. Lọc tạo xâu mới</button>
+        </div>
+        <div class="stage-caption" id="stageCaption">Robot thước quang sẵn sàng đo độ dài xâu.</div>
+      </div>
+
+      <div class="svg-box">
+        <svg id="scene" viewBox="0 0 1120 470" role="img" aria-label="Bưu điện trung tâm với băng chuyền phong bì xâu kí tự, robot thước quang, tay gắp quang học và máy phân loại">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#13263d"/>
+              <stop offset="100%" stop-color="#1b3554"/>
+            </linearGradient>
+            <linearGradient id="beltGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a4c61"/>
+              <stop offset="50%" stop-color="#222e3d"/>
+              <stop offset="100%" stop-color="#151d27"/>
+            </linearGradient>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#48cae4" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#48cae4" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background Post Office -->
+          <rect width="1120" height="470" fill="url(#wallGrad)"/>
+          <!-- Arch windows & signage -->
+          <g opacity=".22" fill="#8ecae6">
+            <rect x="65" y="34" width="120" height="72" rx="10"/>
+            <rect x="215" y="34" width="120" height="72" rx="10"/>
+            <rect x="785" y="34" width="120" height="72" rx="10"/>
+            <rect x="935" y="34" width="120" height="72" rx="10"/>
+          </g>
+          <rect x="380" y="20" width="360" height="44" rx="12" fill="#0b1826" stroke="#f6b73c" stroke-width="2"/>
+          <text x="560" y="48" text-anchor="middle" fill="#ffe6a7" font-size="18" font-weight="800" letter-spacing="1.5">BƯU ĐIỆN TRUNG TÂM · 10A1</text>
+
+          <!-- Electronic Length Display -->
+          <g transform="translate(865, 74)">
+            <rect width="215" height="62" rx="12" fill="#07121c" stroke="#2ec4b6" stroke-width="2"/>
+            <text x="16" y="22" fill="#7bdff2" font-size="11" font-weight="700">BẢNG ĐIỆN TỬ len(s)</text>
+            <text id="ledLength" x="198" y="49" text-anchor="end" fill="#06d6a0" font-size="28" font-weight="900" font-family="Consolas,monospace">--</text>
+          </g>
+
+          <!-- Alarm Beacon -->
+          <g id="alarmBeacon" transform="translate(46, 78)">
+            <rect x="-12" y="26" width="52" height="14" rx="4" fill="#33485e"/>
+            <path id="alarmDome" d="M-4 26 A18 18 0 0 1 32 26 Z" fill="#6c757d" opacity=".65"/>
+            <text x="14" y="56" text-anchor="middle" fill="#9fb4c9" font-size="10" font-weight="700">CÒI</text>
+          </g>
+
+          <!-- Filter Chute & New String Tray (top right/center) -->
+          <g id="sorterUnit" transform="translate(830, 145)">
+            <rect x="0" y="0" width="250" height="62" rx="12" fill="#172c44" stroke="#4c75a3" stroke-width="1.8"/>
+            <text x="14" y="21" fill="#ffd166" font-size="11" font-weight="800">KHAY XÂU MỚI (tạo bản sao)</text>
+            <text id="newStringSvg" x="14" y="47" fill="#06d6a0" font-size="20" font-weight="900" font-family="Consolas,monospace">""</text>
+          </g>
+          <path id="filterChute" d="M620 220 L740 176 L830 176" fill="none" stroke="#2ec4b6" stroke-width="6" stroke-dasharray="10 6" opacity=".35"/>
+
+          <!-- Optical Ruler Track -->
+          <rect x="70" y="156" width="980" height="8" rx="4" fill="#2c4766"/>
+          <g id="rulerRobot" transform="translate(95, 114)">
+            <!-- Robot body -->
+            <rect x="-24" y="-26" width="48" height="36" rx="9" fill="#f6b73c" stroke="#182738" stroke-width="2"/>
+            <circle cx="-9" cy="-10" r="4.5" fill="#132233"/>
+            <circle cx="9" cy="-10" r="4.5" fill="#132233"/>
+            <rect x="-14" y="1" width="28" height="5" rx="2" fill="#132233"/>
+            <!-- Optical ruler bar -->
+            <rect x="-16" y="10" width="120" height="14" rx="4" fill="#e9f5ff" stroke="#1d3557" stroke-width="1.5"/>
+            <text id="rulerCounter" x="44" y="21" text-anchor="middle" fill="#0d1b2a" font-size="11" font-weight="900" font-family="Consolas,monospace">count=0</text>
+          </g>
+
+          <!-- Optical Gripper & Code Stamper -->
+          <g id="gripper" transform="translate(150, 178)">
+            <rect x="-28" y="-12" width="56" height="22" rx="6" fill="#2ec4b6" stroke="#0b1826" stroke-width="2"/>
+            <rect x="-18" y="-24" width="36" height="13" rx="4" fill="#ffd166"/>
+            <text x="0" y="-14" text-anchor="middle" fill="#102030" font-size="9" font-weight="900">DẬP MÃ</text>
+            <polygon id="scanBeam" points="-18,10 18,10 42,108 -42,108" fill="url(#beamGrad)" opacity="0"/>
+            <path d="M-12 10 L-16 32 L-7 38 M12 10 L16 32 L7 38" stroke="#caf0f8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- Conveyor Belt -->
+          <rect x="60" y="346" width="1000" height="30" rx="14" fill="url(#beltGrad)" stroke="#4c6b8a" stroke-width="2"/>
+          <g id="beltRollers"></g>
+
+          <!-- Envelopes / Index Cards Layer -->
+          <g id="cardsLayer"></g>
+
+          <!-- Floating Stamp / Action Tag -->
+          <g id="actionBadge" transform="translate(560, 424)">
+            <rect x="-250" y="-18" width="500" height="32" rx="16" fill="#12243a" stroke="#4c75a3"/>
+            <text id="actionBadgeText" x="0" y="3" text-anchor="middle" fill="#e6f2ff" font-size="13" font-weight="700">Sẵn sàng · Nhập xâu hoặc bấm nút điều khiển</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="code-strip">
+        <div class="py-line" id="pyLine">s = "TIN10A1"</div>
+        <div class="live-out" id="liveOut">out: —</div>
+      </div>
+    </div>
+
+    <aside class="dock">
+      <h2>Điều khiển xưởng</h2>
+      <div class="field">
+        <label for="strInput">Xâu kí tự <code>s</code> (tối đa 10 kí tự)</label>
+        <input id="strInput" type="text" maxlength="10" value="TIN10A1">
+      </div>
+
+      <div class="field">
+        <label for="filterRule">Điều kiện lọc (Chế độ 4)</label>
+        <select id="filterRule">
+          <option value="digit">Giữ chữ số (ch.isdigit())</option>
+          <option value="alpha">Giữ chữ cái (ch.isalpha())</option>
+        </select>
+      </div>
+
+      <div class="predict-box">
+        <div style="font-size:12px;font-weight:800;color:#ffe6a7">🎯 Dự đoán trước khi chạy</div>
+        <div class="predict-row">
+          <select id="predIdx" aria-label="Chọn chỉ số i"></select>
+          <input id="predVal" type="text" maxlength="1" placeholder="s[i]" aria-label="Dự đoán kí tự s[i]">
+        </div>
+        <div class="predict-row">
+          <input id="predResult" type="text" placeholder="Dự đoán len hoặc xâu mới" aria-label="Dự đoán kết quả">
+          <button id="checkPredBtn" class="btn-accent">Chốt</button>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button id="playBtn" class="btn-accent">▶ Play</button>
+        <button id="stepBtn">⏭ Step</button>
+        <button id="resetBtn">↺ Reset</button>
+      </div>
+
+      <button id="tryEditBtn" class="btn-danger">✏️ Thử sửa/xóa trực tiếp s[0]</button>
+
+      <div class="speed-row">
+        <span>Tốc độ</span>
+        <input id="speedSlider" type="range" min="1" max="5" value="3">
+        <span id="speedLabel">1.0x</span>
+      </div>
+
+      <div class="feedback-mini" id="dockNote">
+        Bấm <b>Thử sửa/xóa trực tiếp</b> hoặc <b>Play</b> để quan sát.
+      </div>
+    </aside>
+  </section>
+
+  <footer class="quiz" aria-label="Câu hỏi tình huống chốt kiến thức">
+    <div class="quiz-q">💡 Tình huống chốt kiến thức: Muốn đổi kí tự đầu của <code>s = "tin10"</code> thành <code>"T"</code> trong Python, cách nào đúng?</div>
+    <div class="quiz-opts" id="quizOpts">
+      <button data-ans="wrong">A. s[0] = "T"</button>
+      <button data-ans="right">B. s = "T" + s[1:]</button>
+      <button data-ans="wrong">C. del s[0]</button>
+    </div>
+    <div class="quiz-res" id="quizRes">Chọn 1 đáp án.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const state = {
+    s: 'TIN10A1',
+    mode: 'len',
+    filterRule: 'digit',
+    playing: false,
+    timer: null,
+    stepIdx: 0,
+    phase: 'idle', // idle | counting | scanning | filtered | blocked
+    countedLen: null,
+    newChars: [],
+    activeIndex: -1,
+    blockedIndex: -1,
+    predChecked: false,
+    predMatch: null,
+    muted: false,
+    speed: 3
+  };
+
+  // Web Audio API synthesizer (offline, no external assets)
+  let audioCtx = null;
+  function beep(freq=520, dur=0.12, type='sine', gainVal=0.08){
+    if(state.muted) return;
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    }catch(_){}
+  }
+  function alarmSound(){
+    beep(210, .14, 'sawtooth', .12);
+    setTimeout(()=>beep(165, .18, 'sawtooth', .12), 140);
+  }
+  function speakChar(ch){
+    if(state.muted || !('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(ch);
+      u.lang = 'vi-VN'; u.rate = 1.15;
+      window.speechSynthesis.speak(u);
+    }catch(_){}
+  }
+
+  // Draw static rollers
+  const rollersG = $('#beltRollers');
+  for(let x=90; x<=1030; x+=48){
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', 361); c.setAttribute('r', 8);
+    c.setAttribute('fill', '#778da9'); c.setAttribute('stroke', '#1b263b'); c.setAttribute('stroke-width', '1.5');
+    rollersG.appendChild(c);
+  }
+
+  function cardX(i, n){
+    const totalW = Math.min(920, n * 96);
+    const startX = 560 - totalW / 2 + 48;
+    const step = n > 1 ? (totalW - 96) / (n - 1) : 0;
+    return startX + i * step;
+  }
+
+  function renderCards(){
+    const layer = $('#cardsLayer');
+    layer.innerHTML = '';
+    const chars = Array.from(state.s);
+    const n = chars.length;
+
+    chars.forEach((ch, i) => {
+      const x = cardX(i, n);
+      const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+      g.setAttribute('transform', `translate(${x}, 286)`);
+      if(state.blockedIndex === i) g.setAttribute('class', 'shaking');
+
+      const isActive = state.activeIndex === i;
+      const isMatched = state.mode === 'filter' && state.newChars.some(item => item.i === i);
+
+      // Envelope card
+      const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      rect.setAttribute('x', -36); rect.setAttribute('y', -46);
+      rect.setAttribute('width', 72); rect.setAttribute('height', 84);
+      rect.setAttribute('rx', 10);
+      rect.setAttribute('fill', isMatched ? '#d8f3dc' : '#fff9ec');
+      rect.setAttribute('stroke', state.blockedIndex === i ? '#ef476f' : (isActive ? '#f6b73c' : '#2b4666'));
+      rect.setAttribute('stroke-width', isActive || state.blockedIndex === i ? '3.5' : '2');
+      g.appendChild(rect);
+
+      // Flap line
+      const flap = document.createElementNS('http://www.w3.org/2000/svg','path');
+      flap.setAttribute('d', 'M-36 -38 L0 -12 L36 -38');
+      flap.setAttribute('fill', 'none'); flap.setAttribute('stroke', '#c9b79c'); flap.setAttribute('stroke-width', '1.6');
+      g.appendChild(flap);
+
+      // Character text
+      const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+      txt.setAttribute('x', 0); txt.setAttribute('y', 16);
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('fill', '#102030');
+      txt.setAttribute('font-size', '28');
+      txt.setAttribute('font-weight', '900');
+      txt.setAttribute('font-family', 'Consolas,monospace');
+      txt.textContent = ch;
+      g.appendChild(txt);
+
+      // Index tag below
+      const idxBg = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      idxBg.setAttribute('x', -20); idxBg.setAttribute('y', 46);
+      idxBg.setAttribute('width', 40); idxBg.setAttribute('height', 22);
+      idxBg.setAttribute('rx', 6);
+      idxBg.setAttribute('fill', isActive ? '#f6b73c' : '#1b3554');
+      g.appendChild(idxBg);
+
+      const idxTxt = document.createElementNS('http://www.w3.org/2000/svg','text');
+      idxTxt.setAttribute('x', 0); idxTxt.setAttribute('y', 61);
+      idxTxt.setAttribute('text-anchor', 'middle');
+      idxTxt.setAttribute('fill', isActive ? '#102030' : '#cde4f2');
+      idxTxt.setAttribute('font-size', '12'); idxTxt.setAttribute('font-weight', '800');
+      idxTxt.setAttribute('font-family', 'Consolas,monospace');
+      idxTxt.textContent = i;
+      g.appendChild(idxTxt);
+
+      // Red wax seal when blocked
+      if(state.blockedIndex === i){
+        const seal = document.createElementNS('http://www.w3.org/2000/svg','g');
+        seal.setAttribute('class', 'seal-slam');
+        const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        circle.setAttribute('cx', 22); circle.setAttribute('cy', 24); circle.setAttribute('r', 15);
+        circle.setAttribute('fill', '#c81d25'); circle.setAttribute('stroke', '#ffe5ec'); circle.setAttribute('stroke-width', '2');
+        const st = document.createElementNS('http://www.w3.org/2000/svg','text');
+        st.setAttribute('x', 22); st.setAttribute('y', 29); st.setAttribute('text-anchor', 'middle');
+        st.setAttribute('fill', '#fff'); st.setAttribute('font-size', '13'); st.setAttribute('font-weight', '900');
+        st.textContent = '!';
+        seal.appendChild(circle); seal.appendChild(st);
+        g.appendChild(seal);
+      }
+
+      // Click envelope to inspect or attempt edit in immutable mode
+      g.style.cursor = 'pointer';
+      g.addEventListener('click', () => {
+        if(state.mode === 'immutable'){
+          triggerImmutableBlock(i);
+        }else{
+          state.activeIndex = i;
+          setCodeLine(`<span class="kw">print</span>(s[${i}])  <span class="str"># -> '${esc(ch)}'</span>`, `s[${i}] = '${ch}'`);
+          $('#stageCaption').textContent = `Soi ô s[${i}] = "${ch}".`;
+          beep(640, .09);
+          speakChar(ch);
+          renderCards();
+          moveGripper(x);
+        }
+      });
+
+      layer.appendChild(g);
+    });
+  }
+
+  function esc(t){ return String(t).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  function moveGripper(x, beamOn=false){
+    $('#gripper').setAttribute('transform', `translate(${x}, 178)`);
+    const beam = $('#scanBeam');
+    beam.setAttribute('opacity', beamOn ? '.65' : '0');
+    beam.setAttribute('class', beamOn ? 'beam-pulse' : '');
+  }
+
+  function moveRobot(x, countText){
+    $('#rulerRobot').setAttribute('transform', `translate(${x}, 114)`);
+    $('#rulerCounter').textContent = countText;
+  }
+
+  function setCodeLine(html, outText){
+    $('#pyLine').innerHTML = html;
+    $('#liveOut').textContent = `out: ${outText}`;
+  }
+
+  function setBadge(text, danger=false){
+    const badge = $('#actionBadge rect');
+    badge.setAttribute('fill', danger ? '#591325' : '#12243a');
+    badge.setAttribute('stroke', danger ? '#ef476f' : '#4c75a3');
+    $('#actionBadgeText').textContent = text;
+  }
+
+  function triggerImmutableBlock(idx=0){
+    stopPlay();
+    const n = Array.from(state.s).length;
+    if(!n) return;
+    const i = Math.min(idx, n-1);
+    state.blockedIndex = i;
+    state.activeIndex = i;
+    $('#alarmDome').setAttribute('fill', '#ef476f');
+    $('#alarmDome').setAttribute('opacity', '1');
+    $('#alarmDome').setAttribute('filter', 'url(#glow)');
+    moveGripper(cardX(i, n), true);
+    setCodeLine(`s[${i}] = <span class="str">"X"</span>  <span class="kw"># TypeError: 'str' object does not support item assignment</span>`, 'TypeError');
+    setBadge(`BÁO ĐỘNG! Xâu bất biến — không thể sửa trực tiếp s[${i}].`, true);
+    $('#stageCaption').textContent = 'Con dấu đỏ niêm phong: xâu không sửa tại chỗ như list.';
+    $('#dockNote').className = 'feedback-mini err';
+    $('#dockNote').textContent = 'Xâu bất biến! Hãy tạo xâu mới bằng ghép/lát cắt thay vì sửa trực tiếp.';
+    alarmSound();
+    renderCards();
+  }
+
+  function matchesFilter(ch){
+    if(state.filterRule === 'digit') return /\d/.test(ch);
+    return /\p{L}/u.test(ch);
+  }
+
+  function syncPredictIndexes(){
+    const sel = $('#predIdx');
+    const n = Array.from(state.s).length;
+    sel.innerHTML = '';
+    for(let i=0;i<n;i++){
+      const op = document.createElement('option');
+      op.value = i; op.textContent = `i = ${i}`;
+      sel.appendChild(op);
+    }
+  }
+
+  function stepSim(){
+    const chars = Array.from(state.s);
+    const n = chars.length;
+    if(!n) return;
+
+    if(state.mode === 'len'){
+      const i = state.stepIdx;
+      if(i <= n){
+        const targetX = i < n ? cardX(i, n) : 1020;
+        moveRobot(targetX, `count=${i}`);
+        state.activeIndex = i < n ? i : -1;
+        setCodeLine(`<span class="fn">len</span>(s)  <span class="str"># đếm ô ${i}/${n}</span>`, `đang đếm: ${i}`);
+        setBadge(`Robot thước quang đang đo chiều dài băng chuyền: ${i}.`);
+        beep(440 + i*35, .07);
+        renderCards();
+        state.stepIdx++;
+      }else{
+        state.countedLen = n;
+        $('#ledLength').textContent = n;
+        setCodeLine(`tong = <span class="fn">len</span>(s)  <span class="str"># -> ${n}</span>`, `len(s) = ${n}`);
+        setBadge(`Hoàn tất! Bảng điện tử báo tổng số kí tự: ${n}.`);
+        $('#stageCaption').textContent = `Đã đo xong: len(s) = ${n}.`;
+        beep(780, .18, 'triangle', .1);
+        stopPlay();
+      }
+      return;
+    }
+
+    if(state.mode === 'scan'){
+      if(state.stepIdx < n){
+        const i = state.stepIdx;
+        const ch = chars[i];
+        const x = cardX(i, n);
+        state.activeIndex = i;
+        moveGripper(x, true);
+        setCodeLine(`<span class="kw">for</span> ch <span class="kw">in</span> s:  <span class="str"># s[${i}] == '${esc(ch)}'</span>`, `s[${i}] = '${ch}'`);
+        setBadge(`Tay gắp soi sáng và đọc to kí tự tại s[${i}]: "${ch}".`);
+        $('#stageCaption').textContent = `Duyệt ô ${i + 1}/${n}: s[${i}] = "${ch}".`;
+        beep(520 + i*40, .09);
+        speakChar(ch);
+        renderCards();
+        state.stepIdx++;
+      }else{
+        moveGripper(150, false);
+        state.activeIndex = -1;
+        setCodeLine(`<span class="kw">print</span>(<span class="str">"Xong duyệt"</span>, <span class="fn">len</span>(s))`, `đã duyệt ${n} ô`);
+        setBadge(`Đã duyệt toàn bộ xâu từ s[0] đến s[${n-1}].`);
+        stopPlay();
+      }
+      return;
+    }
+
+    if(state.mode === 'immutable'){
+      triggerImmutableBlock(Number($('#predIdx').value) || 0);
+      return;
+    }
+
+    if(state.mode === 'filter'){
+      if(state.stepIdx < n){
+        const i = state.stepIdx;
+        const ch = chars[i];
+        const x = cardX(i, n);
+        state.activeIndex = i;
+        moveGripper(x, true);
+        const ok = matchesFilter(ch);
+        if(ok){
+          state.newChars.push({i, ch});
+          $('#filterChute').setAttribute('opacity', '1');
+          $('#filterChute').setAttribute('stroke', '#06d6a0');
+          beep(720, .1, 'triangle', .09);
+          setBadge(`Khớp điều kiện: chuyển '${ch}' sang khay xâu mới.`);
+        }else{
+          $('#filterChute').setAttribute('opacity', '.35');
+          beep(300, .07, 'sine', .05);
+          setBadge(`Loại '${ch}' tại máng lọc.`);
+        }
+        const built = state.newChars.map(x => x.ch).join('');
+        $('#newStringSvg').textContent = `"${built}"`;
+        setCodeLine(`moi = <span class="str">""</span>.join(c <span class="kw">for</span> c <span class="kw">in</span> s <span class="kw">if</span> ${state.filterRule==='digit'?'c.isdigit()':'c.isalpha()'})`, `"${built}"`);
+        renderCards();
+        state.stepIdx++;
+      }else{
+        moveGripper(150, false);
+        state.activeIndex = -1;
+        const built = state.newChars.map(x => x.ch).join('');
+        setCodeLine(`moi = <span class="str">"${esc(built)}"</span>  <span class="str"># xâu mới hoàn toàn</span>`, `"${built}"`);
+        setBadge(`Tạo xong xâu mới "${built}" (xâu gốc "${state.s}" giữ nguyên).`);
+        $('#stageCaption').textContent = `Xâu mới: "${built}" · Gốc: "${state.s}".`;
+        stopPlay();
+      }
+    }
+  }
+
+  function stopPlay(){
+    state.playing = false;
+    clearInterval(state.timer);
+    state.timer = null;
+    $('#playBtn').textContent = '▶ Play';
+  }
+
+  function startPlay(){
+    if(state.playing){ stopPlay(); return; }
+    state.playing = true;
+    $('#playBtn').textContent = '⏸ Pause';
+    const delays = [1250, 950, 680, 440, 260];
+    const ms = delays[state.speed - 1] || 680;
+    stepSim();
+    state.timer = setInterval(() => {
+      if(!state.playing) return;
+      stepSim();
+    }, ms);
+  }
+
+  function resetSim(keepInput=true){
+    stopPlay();
+    if(!keepInput) state.s = 'TIN10A1';
+    state.stepIdx = 0;
+    state.activeIndex = -1;
+    state.blockedIndex = -1;
+    state.newChars = [];
+    state.countedLen = null;
+    $('#ledLength').textContent = '--';
+    $('#newStringSvg').textContent = '""';
+    $('#alarmDome').setAttribute('fill', '#6c757d');
+    $('#alarmDome').setAttribute('opacity', '.65');
+    $('#alarmDome').removeAttribute('filter');
+    moveRobot(95, 'count=0');
+    moveGripper(150, false);
+    setCodeLine(`s = <span class="str">"${esc(state.s)}"</span>`, `len=${Array.from(state.s).length}`);
+    setBadge('Đã đặt lại băng chuyền bưu điện.');
+    const captions = {
+      len: 'Robot thước quang sẵn sàng đo độ dài xâu.',
+      scan: 'Tay gắp sẵn sàng duyệt từng ô s[i].',
+      immutable: 'Bấm phong bì hoặc nút đỏ để kiểm tra tính bất biến.',
+      filter: 'Máy phân loại sẵn sàng lọc kí tự sang khay mới.'
+    };
+    $('#stageCaption').textContent = captions[state.mode];
+    renderCards();
+  }
+
+  // Events
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      state.mode = btn.dataset.mode;
+      resetSim(true);
+    });
+  });
+
+  $('#strInput').addEventListener('input', e => {
+    state.s = e.target.value || 'A';
+    syncPredictIndexes();
+    resetSim(true);
+  });
+
+  $('#filterRule').addEventListener('change', e => {
+    state.filterRule = e.target.value;
+    resetSim(true);
+  });
+
+  $('#checkPredBtn').addEventListener('click', () => {
+    const chars = Array.from(state.s);
+    const i = Number($('#predIdx').value) || 0;
+    const gCh = $('#predVal').value;
+    const gRes = $('#predResult').value.trim();
+    const actualCh = chars[i] || '';
+    const expectedRes = state.mode === 'filter'
+      ? chars.filter(matchesFilter).join('')
+      : String(chars.length);
+
+    const chOk = !gCh || gCh === actualCh;
+    const resOk = !gRes || gRes === expectedRes;
+    const box = $('#dockNote');
+    if(chOk && resOk){
+      box.className = 'feedback-mini ok';
+      box.textContent = `Chính xác! s[${i}] = "${actualCh}", kết quả mong đợi: "${expectedRes}".`;
+      beep(880, .14, 'triangle', .1);
+    }else{
+      box.className = 'feedback-mini err';
+      box.textContent = `Chưa khớp: thực tế s[${i}] = "${actualCh}", kết quả = "${expectedRes}".`;
+      beep(260, .16, 'sawtooth', .09);
+    }
+  });
+
+  $('#playBtn').addEventListener('click', startPlay);
+  $('#stepBtn').addEventListener('click', () => { stopPlay(); stepSim(); });
+  $('#resetBtn').addEventListener('click', () => resetSim(true));
+  $('#tryEditBtn').addEventListener('click', () => {
+    state.mode = 'immutable';
+    document.querySelectorAll('.mode-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === 'immutable' ? 'true' : 'false'));
+    triggerImmutableBlock(Number($('#predIdx').value) || 0);
+  });
+
+  $('#speedSlider').addEventListener('input', e => {
+    state.speed = Number(e.target.value);
+    const labels = ['0.5x','0.75x','1.0x','1.5x','2.0x'];
+    $('#speedLabel').textContent = labels[state.speed - 1];
+    if(state.playing){ stopPlay(); startPlay(); }
+  });
+
+  $('#muteBtn').addEventListener('click', () => {
+    state.muted = !state.muted;
+    $('#muteBtn').setAttribute('aria-pressed', String(state.muted));
+    $('#muteBtn').textContent = state.muted ? '🔇 Âm thanh: Tắt' : '🔊 Âm thanh: Bật';
+  });
+
+  document.querySelectorAll('#quizOpts button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#quizOpts button').forEach(b => b.classList.remove('right','wrong'));
+      const isRight = btn.dataset.ans === 'right';
+      btn.classList.add(isRight ? 'right' : 'wrong');
+      $('#quizRes').textContent = isRight
+        ? 'Đúng! Lát cắt + ghép tạo xâu mới, giữ nguyên tính bất biến.'
+        : 'Chưa đúng: xâu không hỗ trợ gán trực tiếp s[i] hay del s[i].';
+      isRight ? beep(840, .15, 'triangle', .1) : alarmSound();
+    });
+  });
+
+  syncPredictIndexes();
+  resetSim(true);
+})();
+</script>
+<a href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:2147483647;background:#123553;color:white;padding:9px 13px;border:1px solid #fff;border-radius:9px;font:600 13px Arial;text-decoration:none;box-shadow:0 2px 8px #0004">← Kho học liệu</a></body>
+</html>

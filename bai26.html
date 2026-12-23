@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVERSAL PARK 3D – Trò Chơi Mô Phỏng | 10A1 – Tổ 5</title>
+  <style>
+    :root {
+      --bg: #060a18;
+      --panel: #0e1630;
+      --card: #152044;
+      --cyan: #00e5ff;
+      --purple: #a855f7;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #1c2458 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      padding: 14px;
+    }
+    .game-wrap { max-width: 1020px; margin: 0 auto; }
+
+    /* Top HUD */
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--panel); border: 1.5px solid rgba(0,229,255,0.4); border-radius: 16px; padding: 14px 18px;
+    }
+    h1 { font-size: 1.45rem; color: var(--cyan); letter-spacing: 1px; }
+    .sub { font-size: 0.84rem; color: var(--gold); font-weight: 700; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { background: #070c1c; border: 1px solid rgba(251,191,36,0.45); border-radius: 10px; padding: 6px 12px; font-weight: 800; font-size: 0.88rem; }
+
+    /* 3D Game World */
+    .world-box {
+      margin-top: 12px; background: var(--panel); border: 1.5px solid rgba(168,85,247,0.45);
+      border-radius: 18px; padding: 12px;
+    }
+    .world-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px; font-size: 0.85rem; color: var(--muted);
+    }
+    #game3d {
+      width: 100%; height: 320px; display: block; border-radius: 14px;
+      background: radial-gradient(circle at 50% 35%, #17224d 0%, #050814 80%);
+      cursor: grab;
+    }
+    #game3d:active { cursor: grabbing; }
+
+    /* Controls below 3D */
+    .controls {
+      margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;
+    }
+    .panel {
+      background: var(--panel); border: 1px solid rgba(0,229,255,0.28); border-radius: 16px; padding: 16px;
+    }
+    .panel h2 { font-size: 1.05rem; color: var(--gold); margin-bottom: 10px; }
+
+    .scene-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sbtn {
+      flex: 1; min-width: 120px; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16); background: var(--card); color: #fff;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .sbtn.active { background: linear-gradient(135deg, #0284c7, #7e22ce); border-color: var(--gold); }
+
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
+    input, select {
+      width: 100%; padding: 8px 10px; border-radius: 9px;
+      background: #070c1c; color: #fff; border: 1px solid rgba(0,229,255,0.35); font-size: 0.92rem;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      padding: 9px 14px; border-radius: 10px; border: none; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #070c1c; }
+    .btn-cyan { background: var(--cyan); color: #070c1c; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; }
+
+    pre {
+      margin-top: 10px; background: #050814; border: 1px solid rgba(168,85,247,0.4);
+      border-radius: 10px; padding: 10px; color: #7dd3fc; font-size: 0.83rem; white-space: pre-wrap;
+    }
+    .status-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.35); font-size: 0.88rem;
+    }
+    .status-box.ok { background: rgba(34,197,94,0.16); border-color: var(--green); color: #bbf7d0; }
+    .status-box.bad { background: rgba(239,68,68,0.16); border-color: var(--red); color: #fecaca; }
+
+    /* Step mini bar */
+    .step-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .st {
+      flex: 1; min-width: 85px; padding: 6px 8px; border-radius: 8px; text-align: center;
+      font-size: 0.76rem; font-weight: 700; background: #070c1c; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .st.now { border-color: var(--gold); background: rgba(251,191,36,0.2); color: #fde68a; }
+    .st.done { border-color: var(--green); color: #86efac; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
+    th, td { border: 1px solid rgba(255,255,255,0.14); padding: 6px 8px; text-align: left; }
+    th { color: var(--gold); }
+
+    @media print {
+      .top, .world-box, .controls > .panel:first-child, .btn { display: none !important; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrap">
+    <header class="top">
+      <div>
+        <h1>UNIVERSAL PARK 3D</h1>
+        <div class="sub">Trò chơi mô phỏng Bài 26 • Universal Park • 10A1 – Tổ 5</div>
+      </div>
+      <div class="hud">
+        <div class="pill">Điểm: <span id="hudScore">0</span></div>
+        <div class="pill">Màn: <span id="hudStage">1/3</span></div>
+        <button class="btn btn-ghost" style="padding:6px 10px" onclick="window.print()">In</button>
+      </div>
+    </header>
+
+    <section class="world-box">
+      <div class="world-bar">
+        <span><b>Kéo chuột xoay 3D</b> • Gói vàng chạy từ <b>Đầu vào</b> → <b>Hàm</b> → <b>Kết quả</b></span>
+        <span id="worldMsg" style="color:var(--gold);font-weight:700;">Sẵn sàng!</span>
+      </div>
+      <canvas id="game3d"></canvas>
+      <div class="step-strip" id="stepStrip">
+        <div class="st now" data-s="0">1. Nhập</div>
+        <div class="st" data-s="1">2. Gọi hàm</div>
+        <div class="st" data-s="2">3. return/None</div>
+        <div class="st" data-s="3">4. Kiểm tra</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <!-- Bảng điều khiển trò chơi (chỉ vài ô đơn giản) -->
+      <div class="panel">
+        <h2>Chọn màn chơi 3D</h2>
+        <div class="scene-switch">
+          <button class="sbtn active" data-m="park" onclick="setMode('park')">🎢 Universal Park</button>
+        </div>
+        <div id="formArea"></div>
+
+        <label style="margin-top:8px;">Dự đoán kết quả trả về (VD: 300, HOP_LE, None)</label>
+        <input id="predInput" placeholder="Nhập dự đoán rồi bấm Chạy..." />
+
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="playGame()">▶ Chạy mô phỏng</button>
+          <button class="btn btn-cyan" onclick="nextStep()">Bước tiếp</button>
+          <button class="btn btn-ghost" onclick="autoPlay()">Tự động</button>
+        </div>
+
+        <div class="status-box" id="resultBox">Nhập dữ liệu, dự đoán và bấm <b>Chạy mô phỏng</b>.</div>
+      </div>
+
+      <!-- Code + Lịch sử ngắn -->
+      <div class="panel">
+        <h2>Code Python & Lịch sử</h2>
+        <pre id="codeView"></pre>
+        <table>
+          <thead><tr><th>Màn</th><th>Trả về</th><th>Dự đoán</th><th>KQ</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game3d');
+    const ctx = canvas.getContext('2d');
+    let yaw = -0.45, drag = false, lx = 0;
+    let mode = 'park', score = 0, stepIdx = 0, packetT = 0, animating = false, timer = null, history = [];
+    let currentSim = null;
+
+    function fitCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', fitCanvas);
+
+    function proj(x, y, z) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      return {
+        sx: canvas.clientWidth * 0.5 + x1 * 0.95,
+        sy: canvas.clientHeight * 0.62 - y * 0.95 + z1 * 0.42
+      };
+    }
+
+    function drawBlock(x, y, z, w, h, d, topCol, sideCol, label) {
+      const pts = [
+        [x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d],
+        [x,y+h,z],[x+w,y+h,z],[x+w,y+h,z+d],[x,y+h,z+d]
+      ].map(p => proj(...p));
+      const faces = [[0,1,5,4,sideCol],[1,2,6,5,'#0b1226'],[4,5,6,7,topCol]];
+      faces.forEach(f => {
+        ctx.beginPath();
+        f.slice(0,4).forEach((k,i) => i ? ctx.lineTo(pts[k].sx, pts[k].sy) : ctx.moveTo(pts[k].sx, pts[k].sy));
+        ctx.closePath();
+        ctx.fillStyle = f[4]; ctx.fill();
+        ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+      const c = proj(x + w/2, y + h + 16, z + d/2);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Segoe UI",sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(label, c.sx, c.sy);
+    }
+
+    function drawWheel(cx, cy, cz, angle) {
+      const r = 38;
+      ctx.beginPath();
+      for (let i = 0; i <= 20; i++) {
+        const a = (i / 20) * Math.PI * 2;
+        const p = proj(cx + Math.cos(a)*r, cy + r + Math.sin(a)*r, cz);
+        i ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy);
+      }
+      ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.5; ctx.stroke();
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2 + angle;
+        const p = proj(cx + Math.cos(a)*r, cy + r + Math.sin(a)*r, cz);
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, 5, 0, Math.PI*2); ctx.fillStyle = '#fbbf24'; ctx.fill();
+      }
+    }
+
+    function render3D() {
+      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      // Ground
+      drawBlock(-280, -24, -90, 560, 14, 180, 'rgba(20,32,74,0.8)', '#080e22', '');
+
+      // 1) QUẦY VÉ: kiosk lớn, mái che và bảng hiệu
+      drawBlock(-238, -10, -42, 132, 48, 82, '#0877b9', '#083b66', '🎟 QUẦY VÉ');
+      drawBlock(-246, 39, -47, 148, 10, 92, '#fbbf24', '#b45309', 'VÉ VÀO CỬA');
+      drawBlock(-218, 48, -35, 92, 5, 12, '#bae6fd', '#0369a1', '');
+
+
+      // 2) CỔNG PARK: đặt trước khu trò chơi, có hai trụ và thanh cổng
+      drawBlock(-48, -10, -42, 22, 92, 18, '#0e7490', '#164e63', '');
+      drawBlock(48, -10, -42, 22, 92, 18, '#0e7490', '#164e63', '');
+      drawBlock(-48, 82, -42, 118, 22, 18, '#7e22ce', '#4c1d95', 'CỔNG UNIVERSAL PARK');
+      drawBlock(-8, 0, -17, 40, 5, 5, '#fbbf24', '#b45309', '');
+
+
+      // 3) KHU TRÒ CHƠI: phía sau cổng, nổi bật với vòng quay
+      drawBlock(130, -10, -42, 118, 48, 82, '#15803d', '#064e3b', '🎠 KHU TRÒ CHƠI');
+      drawBlock(148, 38, -48, 82, 7, 12, '#f472b6', '#9d174d', '');
+      drawWheel(188, 52, 0, packetT * 3);
+
+      // Moving data packet
+      const p1 = proj(-165, 22, 0), p2 = proj(12, 72, 0), p3 = proj(188, 22, 0);
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.lineTo(p3.sx, p3.sy);
+      ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.lineWidth = 3; ctx.stroke();
+
+      const u = packetT % 1;
+      const pos = u < 0.5
+        ? { x: p1.sx + (p2.sx - p1.sx)*(u*2), y: p1.sy + (p2.sy - p1.sy)*(u*2) }
+        : { x: p2.sx + (p3.sx - p2.sx)*((u-0.5)*2), y: p2.sy + (p3.sy - p2.sy)*((u-0.5)*2) };
+      ctx.beginPath(); ctx.arc(pos.x, pos.y, 8, 0, Math.PI*2);
+      ctx.fillStyle = '#fde047'; ctx.fill();
+
+      if (animating) packetT += 0.012;
+      requestAnimationFrame(render3D);
+    }
+
+    canvas.onpointerdown = e => { drag = true; lx = e.clientX; };
+    window.addEventListener('pointermove', e => { if (drag) { yaw += (e.clientX - lx)*0.008; lx = e.clientX; } });
+    window.addEventListener('pointerup', () => drag = false);
+
+    function setMode(m) {
+      mode = 'park';
+      document.querySelectorAll('.sbtn').forEach(b => b.classList.add('active'));
+      document.getElementById('hudStage').textContent = 'Universal Park';
+      const area = document.getElementById('formArea');
+      area.innerHTML = `<div class="row2">
+        <div><label>Số vé</label><input id="f1" type="number" min="1" value="2" oninput="syncCode()" /></div>
+        <div><label>Giá vé (nghìn)</label><input id="f2" type="number" min="0" value="150" oninput="syncCode()" /></div>
+      </div>`;
+      syncCode();
+    }
+
+    function computeSim() {
+      const n = Math.max(0, Number(document.getElementById('f1').value) || 0);
+      const p = Math.max(0, Number(document.getElementById('f2').value) || 0);
+      const ret = String(n * p);
+      return {
+        label: 'Universal Park',
+        code: `def tinh_tien(so_ve, gia):\\n    return so_ve * gia\\n\\nprint(tinh_tien(${n}, ${p}))`,
+        ret
+      };
+    }
+
+    function syncCode() {
+      document.getElementById('codeView').textContent = computeSim().code;
+    }
+
+    function paintSteps(i) {
+      stepIdx = i;
+      document.querySelectorAll('.st').forEach((el, k) => {
+        el.classList.toggle('done', k < i);
+        el.classList.toggle('now', k === i);
+      });
+    }
+
+    function playGame() {
+      clearInterval(timer);
+      animating = true;
+      currentSim = computeSim();
+      const pred = (document.getElementById('predInput').value || '').trim() || currentSim.ret;
+      currentSim.pred = pred;
+      paintSteps(0);
+      document.getElementById('worldMsg').textContent = 'Đang chạy gói dữ liệu 3D...';
+      document.getElementById('resultBox').className = 'status-box';
+      document.getElementById('resultBox').textContent = 'Bước 1/4: Đã nhận dữ liệu đầu vào.';
+    }
+
+    function nextStep() {
+      if (!currentSim) playGame();
+      if (stepIdx < 3) {
+        paintSteps(stepIdx + 1);
+        const msgs = [
+          'Bước 2/4: Đang gọi hàm và truyền đối số.',
+          `Bước 3/4: Hàm trả về ${currentSim.ret}.`,
+          'Bước 4/4: Đang đối chiếu dự đoán...'
+        ];
+        document.getElementById('resultBox').textContent = msgs[stepIdx - 1] || '';
+      }
+      if (stepIdx === 3) finishCheck();
+    }
+
+    function finishCheck() {
+      clearInterval(timer);
+      const ok = currentSim.pred.toLowerCase() === currentSim.ret.toLowerCase();
+      const box = document.getElementById('resultBox');
+      box.className = 'status-box ' + (ok ? 'ok' : 'bad');
+      box.innerHTML = ok
+        ? `🎉 Đúng rồi! Trả về <b>${currentSim.ret}</b> (+10 điểm).`
+        : `❌ Bạn đoán <b>${currentSim.pred}</b>, thực tế là <b>${currentSim.ret}</b>.`;
+      if (ok) { score += 10; document.getElementById('hudScore').textContent = score; }
+      history.unshift([currentSim.label, currentSim.ret, currentSim.pred, ok ? 'Đúng' : 'Sai']);
+      document.getElementById('histBody').innerHTML = history.slice(0, 6)
+        .map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+      currentSim = null;
+    }
+
+    function autoPlay() {
+      playGame();
+      timer = setInterval(() => {
+        if (stepIdx < 3) nextStep();
+        else clearInterval(timer);
+      }, 650);
+    }
+
+    fitCanvas();
+    setMode('park');
+    render3D();
+  </script>
+<a href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:2147483647;background:#123553;color:white;padding:9px 13px;border:1px solid #fff;border-radius:9px;font:600 13px Arial;text-decoration:none;box-shadow:0 2px 8px #0004">← Kho học liệu</a></body>
+</html>

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thí nghiệm danh sách · Bài 23 · Nhóm 4</title>
+<style>
+:root{
+  --bg:#0b1320;
+  --panel:#121e31;
+  --panel-2:#17263d;
+  --ink:#eef6ff;
+  --muted:#8fa9c4;
+  --line:#273d5c;
+  --accent:#38bdf8;
+  --amber:#fbbf24;
+  --emerald:#34d399;
+  --rose:#fb7185;
+  --violet:#a78bfa;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow-x:hidden}
+.app{min-height:100dvh;display:grid;grid-template-rows:auto minmax(68dvh,1fr) auto auto;gap:8px;padding:10px 14px;max-width:1680px;margin:0 auto}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(95deg,#0f2238,#143652 55%,#122b44);border:1px solid var(--line);border-radius:14px;padding:8px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#38bdf8,#2563eb);display:grid;place-items:center;font-weight:900;color:#061322;font-size:15px}
+.brand h1{margin:0;font-size:18px;letter-spacing:.01em}
+.brand small{display:block;color:#bae6fd;font-size:11.5px}
+.meta-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:#ffffff12;border:1px solid #ffffff26;border-radius:999px;padding:4px 10px;font-size:12px;color:#e2f1ff}
+.pill strong{color:var(--amber)}
+.btn{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;transition:.15s transform,.15s background,.15s border-color}
+.btn:hover:not(:disabled){border-color:var(--accent);background:#1e3454}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#38bdf8;color:#041524}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.warn{background:#2d2212;border-color:#f59e0b;color:#fde68a}
+.btn.active{background:#0d3b33;border-color:var(--emerald);color:#a7f3d0}
+
+/* Stage (>=70% focus) */
+.stage-wrap{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:10px;min-height:0}
+.stage{position:relative;background:radial-gradient(circle at 50% 15%,#1b3554,#0c1728 72%);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.stage-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;background:#091220cc;border-bottom:1px solid #233a59;flex-wrap:wrap}
+.ops{display:flex;gap:6px;flex-wrap:wrap}
+.op-btn{padding:5px 10px;border-radius:8px;border:1px solid #2c4669;background:#112238;color:#cfe6ff;font-size:12.5px;font-weight:700;cursor:pointer}
+.op-btn[aria-selected="true"]{background:#0ea5e926;border-color:var(--accent);color:#7dd3fc}
+.hud-status{font-size:12.5px;color:#dbeafe;display:flex;align-items:center;gap:8px}
+.counter-chip{background:#152b46;border:1px solid #355882;border-radius:8px;padding:2px 8px;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+svg#scene{width:100%;height:100%;min-height:380px;display:block;flex:1}
+
+/* Right inspector: compact controls + 1 highlighted Python line */
+.inspector{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.box{background:#0d1726;border:1px solid #233957;border-radius:11px;padding:8px 10px}
+.box-title{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800;margin-bottom:5px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+input,select{width:100%;background:#132238;border:1px solid #2b4568;color:var(--ink);border-radius:8px;padding:5px 7px;font-size:13px}
+.predict-row{display:flex;gap:6px;margin-top:6px}
+.predict-row input{flex:1}
+.predict-badge{margin-top:5px;font-size:12px;min-height:18px;color:var(--amber);font-weight:600}
+.transport{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.speed-row{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;color:var(--muted)}
+.speed-row input{padding:0;accent-color:var(--accent)}
+.code-line-box{background:#070d17;border:1px solid #2b4c73;border-left:4px solid var(--amber);border-radius:10px;padding:8px 10px;font-family:Consolas,"Fira Code",monospace;font-size:13px;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-readout{font-family:Consolas,monospace;font-size:12px;color:#93c5fd;background:#070d17;border:1px solid #1e334f;border-radius:8px;padding:6px 8px;word-break:break-word}
+
+/* Minimal narration strip */
+.caption-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#132236;border:1px solid #294568;border-radius:12px;padding:8px 14px}
+.caption-main{display:flex;align-items:center;gap:10px;font-size:14px}
+.caption-tag{background:#fbbf2424;border:1px solid #fbbf24;color:#fde68a;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:800;white-space:nowrap}
+
+/* End situational check */
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quiz-q{font-size:13.5px;flex:1;min-width:260px}
+.quiz-opts{display:flex;gap:6px;flex-wrap:wrap}
+.quiz-fb{font-size:12.5px;font-weight:700;color:var(--emerald)}
+
+@media (max-width:1024px){
+  .stage-wrap{grid-template-columns:1fr}
+  .inspector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .code-line-box,.list-readout{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .inspector{grid-template-columns:1fr}
+}
+
+/* Balanced two-column header */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:14px}
+.topbar .brand{min-width:0;justify-content:center;text-align:center;padding:8px 12px;border-right:1px solid #ffffff26}
+.topbar .brand-badge{flex-shrink:0}
+.topbar .meta-pills{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px}
+.topbar .pill{width:100%;font-size:14px}
+.topbar .pill ol{grid-template-columns:repeat(2,minmax(0,1fr)) !important;min-width:0 !important;column-gap:24px !important}
+.topbar #btnSound{align-self:flex-end}
+@media(max-width:850px){.topbar{grid-template-columns:1fr}.topbar .brand{border-right:0;border-bottom:1px solid #ffffff26;padding-bottom:12px}}
+@media(max-width:480px){.topbar .pill ol{grid-template-columns:1fr !important}.topbar .brand{padding-inline:0}.topbar .brand-badge{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">L23</div>
+      <div>
+        <div style="font-size:clamp(19px,2vw,29px);font-weight:900;color:#fde68a;line-height:1.2">TRƯỜNG THPT TRẦN VĂN THÀNH</div>
+        <h1 style="font-size:clamp(21px,2.1vw,32px);line-height:1.2;margin:5px 0;color:#eef6ff">BÀI 23: MỘT SỐ LỆNH LÀM VIỆC VỚI DANH SÁCH</h1>
+        <div style="font-size:clamp(20px,2vw,28px);font-weight:900;color:#7dd3fc;line-height:1.2">MÔ PHỎNG TRỰC QUAN</div>
+        <div style="font-size:15px;font-weight:700;margin-top:4px">Phòng thí nghiệm danh sách</div>
+        <small>Tin học 10 · Kết nối tri thức với cuộc sống</small>
+      </div>
+    </div>
+    <div class="meta-pills">
+      <div class="pill" style="border-radius:14px;padding:8px 12px;max-width:100%;box-sizing:border-box">
+        <div style="text-align:center;font-size:15px"><strong>Nhóm 4</strong></div>
+        <div style="text-align:center;margin:2px 0">Lớp 10A1 · Năm học 2025-2026</div>
+        <div style="text-align:center;font-style:italic;margin:2px 0 6px">Bài 23</div>
+        <ol style="margin:0;padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));column-gap:24px;row-gap:3px;min-width:min(370px,65vw)">
+          <li>Trần Thị Quỳnh Như</li>
+          <li>Trương Nguyễn Nhựt Phi</li>
+          <li>Trần Bảo Duy</li>
+          <li>Nguyễn Hồ Hoàng Oanh</li>
+          <li>Đặng Ánh Mai</li>
+          <li>Trần Ngọc Anh</li>
+          <li>Bùi Lê Thiên Ân</li>
+        </ol>
+      </div>
+      <button id="btnSound" class="btn active" aria-pressed="true">🔊 Âm thanh</button>
+    </div>
+  </header>
+
+  <section class="stage-wrap" aria-label="Sân khấu mô phỏng">
+    <div class="stage">
+      <div class="stage-hud">
+        <div class="ops" role="tablist" aria-label="Chọn thao tác danh sách">
+          <button class="op-btn" role="tab" data-op="scan" aria-selected="true">Laser tìm (index)</button>
+          <button class="op-btn" role="tab" data-op="append">Nối cuối (append)</button>
+          <button class="op-btn" role="tab" data-op="insert">Chèn vị trí (insert)</button>
+          <button class="op-btn" role="tab" data-op="pop">Cẩu gắp (pop)</button>
+          <button class="op-btn" role="tab" data-op="remove">Xóa mã (remove)</button>
+          <button class="op-btn" role="tab" data-op="traverse">Tuần tra (for)</button>
+          <button class="op-btn" role="tab" data-op="reverse">Đảo chiều (reverse)</button>
+        </div>
+        <div class="hud-status">
+          <span>Bộ đếm: <span id="counter" class="counter-chip">0</span></span>
+          <span>Độ dài: <span id="lenChip" class="counter-chip">0</span></span>
+        </div>
+      </div>
+
+      <svg id="scene" viewBox="0 0 1120 460" role="img" aria-label="Ga tàu mô phỏng danh sách Python với đội trưởng, drone, cần cẩu và xe tuần tra">
+        <defs>
+          <linearGradient id="beltGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="50%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="laserGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity=".75"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Station backdrop -->
+        <rect x="0" y="0" width="1120" height="460" fill="#0d1a2c"/>
+        <g opacity=".18" stroke="#60a5fa" stroke-width="1">
+          <path d="M0 90H1120M0 180H1120M0 270H1120M0 360H1120"/>
+          <path d="M140 0V460M280 0V460M420 0V460M560 0V460M700 0V460M840 0V460M980 0V460"/>
+        </g>
+        <rect x="40" y="22" width="330" height="34" rx="10" fill="#162d49" stroke="#38bdf8" stroke-opacity=".5"/>
+        <text x="205" y="44" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="700">GA ĐỀ-PÔ PYTHON · LIST LAB</text>
+
+        <!-- Laser beam -->
+        <polygon id="laserBeam" points="500,115 445,305 555,305" fill="url(#laserGrad)" opacity="0"/>
+
+        <!-- Drone swarm -->
+        <g id="drone" transform="translate(500,92)">
+          <ellipse cx="0" cy="0" rx="34" ry="12" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="0" cy="6" r="7" fill="#38bdf8" filter="url(#glow)"/>
+          <line x1="-42" y1="-6" x2="-22" y2="0" stroke="#94a3b8" stroke-width="3"/>
+          <line x1="42" y1="-6" x2="22" y2="0" stroke="#94a3b8" stroke-width="3"/>
+          <ellipse cx="-42" cy="-7" rx="16" ry="3" fill="#e0f2fe" opacity=".85"/>
+          <ellipse cx="42" cy="-7" rx="16" ry="3" fill="#e0f2fe" opacity=".85"/>
+          <text x="0" y="-18" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">DRONE</text>
+        </g>
+
+        <!-- Overhead gantry crane -->
+        <g id="crane" transform="translate(500,45)">
+          <rect x="-480" y="0" width="960" height="10" rx="4" fill="#334155"/>
+          <g id="craneCarriage" transform="translate(0,0)">
+            <rect x="-26" y="4" width="52" height="18" rx="4" fill="#f59e0b"/>
+            <line id="craneCable" x1="0" y1="22" x2="0" y2="120" stroke="#fde68a" stroke-width="3" stroke-dasharray="6 3"/>
+            <path d="M-16,120 L16,120 L10,134 M-10,134 L-16,120" stroke="#fbbf24" stroke-width="3" fill="none"/>
+          </g>
+        </g>
+
+        <!-- Captain (Đội trưởng điều phối) -->
+        <g id="captain" transform="translate(105,235)">
+          <ellipse cx="0" cy="76" rx="34" ry="8" fill="#000" opacity=".35"/>
+          <!-- legs -->
+          <rect x="-15" y="34" width="12" height="38" rx="5" fill="#1d4ed8"/>
+          <rect x="4" y="34" width="12" height="38" rx="5" fill="#1d4ed8"/>
+          <!-- vest -->
+          <rect x="-24" y="-12" width="48" height="50" rx="12" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
+          <!-- head -->
+          <circle cx="0" cy="-32" r="20" fill="#fed7aa"/>
+          <path d="M-24,-36 Q0,-64 24,-36 Z" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+          <circle cx="-7" cy="-34" r="2.6" fill="#0f172a"/>
+          <circle cx="7" cy="-34" r="2.6" fill="#0f172a"/>
+          <path d="M-6,-24 Q0,-18 6,-24" stroke="#7c2d12" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+          <!-- arm + whistle -->
+          <line id="captainArm" x1="22" y1="-2" x2="50" y2="-16" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+          <circle id="whistleWave" cx="62" cy="-22" r="10" stroke="#fde047" stroke-width="2.5" fill="none" opacity="0"/>
+          <text x="0" y="96" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="700">ĐỘI TRƯỞNG</text>
+        </g>
+
+        <!-- Barrier gate -->
+        <g id="barrier" transform="translate(182,295)">
+          <rect x="-8" y="-58" width="16" height="66" rx="4" fill="#475569"/>
+          <g id="barrierArm" transform="rotate(0)">
+            <rect x="0" y="-54" width="76" height="10" rx="4" fill="#ef4444"/>
+            <rect x="14" y="-54" width="14" height="10" fill="#fff"/>
+            <rect x="44" y="-54" width="14" height="10" fill="#fff"/>
+          </g>
+        </g>
+
+        <!-- Conveyor belt frame -->
+        <g id="conveyor">
+          <rect x="175" y="302" width="840" height="32" rx="16" fill="url(#beltGrad)" stroke="#475569" stroke-width="2.5"/>
+          <g id="rollers"></g>
+          <rect x="175" y="340" width="840" height="68" rx="12" fill="#101d30" stroke="#253b59"/>
+          <g id="indexSlots"></g>
+        </g>
+
+        <!-- Cargo crates container -->
+        <g id="cratesLayer"></g>
+
+        <!-- Patrol cart -->
+        <g id="patrolCart" transform="translate(220,398)">
+          <rect x="-32" y="-18" width="64" height="22" rx="6" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+          <circle cx="-18" cy="7" r="7" fill="#0f172a" stroke="#6ee7b7" stroke-width="2.5"/>
+          <circle cx="18" cy="7" r="7" fill="#0f172a" stroke="#6ee7b7" stroke-width="2.5"/>
+          <text x="0" y="-3" text-anchor="middle" fill="#052e16" font-size="11" font-weight="900">SCAN</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="inspector" aria-label="Điều khiển và mã Python">
+      <div class="box">
+        <div class="box-title">Dữ liệu &amp; Dự đoán trước</div>
+        <div class="inputs">
+          <div>
+            <label for="valInput">Giá trị / Mã</label>
+            <input id="valInput" value="X9" maxlength="4">
+          </div>
+          <div>
+            <label for="idxInput">Vị trí (index)</label>
+            <input id="idxInput" type="number" min="0" max="7" value="1">
+          </div>
+        </div>
+        <div class="predict-row">
+          <input id="guessInput" placeholder="Dự đoán (vd: 2 hoặc X9)">
+          <button id="btnPredict" class="btn warn" type="button">Đoán</button>
+        </div>
+        <div id="predictBadge" class="predict-badge">Chưa có dự đoán.</div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Điều khiển chạy</div>
+        <div class="transport">
+          <button id="btnPlay" class="btn primary" type="button">▶ Play</button>
+          <button id="btnStep" class="btn" type="button">⏭ Step</button>
+          <button id="btnReset" class="btn" type="button">↺ Reset</button>
+        </div>
+        <div class="speed-row">
+          <span>Tốc độ</span>
+          <input id="speedRange" type="range" min="0.5" max="2" step="0.25" value="1">
+          <span id="speedVal">1x</span>
+        </div>
+      </div>
+
+      <div class="code-line-box" id="codeLine">kho = ["A1", "B2", "C3", "D4"]</div>
+      <div class="list-readout" id="listReadout">kho = ['A1', 'B2', 'C3', 'D4']</div>
+    </aside>
+  </section>
+
+  <div class="caption-bar" aria-live="polite">
+    <div class="caption-main">
+      <span id="captionTag" class="caption-tag">SẴN SÀNG</span>
+      <span id="captionText">Chọn thao tác, dự đoán trước rồi bấm Play hoặc Step.</span>
+    </div>
+    <button id="btnReplayAudio" class="btn" type="button">🔊 Nhắc lại</button>
+  </div>
+
+  <footer class="quiz" aria-label="Câu hỏi tình huống chốt kiến thức">
+    <div class="quiz-q">
+      <strong>Tình huống chốt kiến thức:</strong> Danh sách <code>kho = ["A1", "B2", "C3"]</code>. Muốn chèn <code>"X9"</code> vào chỉ số <code>1</code> mà không mất <code>"B2"</code>, dùng lệnh nào?
+    </div>
+    <div class="quiz-opts">
+      <button class="btn quiz-opt" data-ans="wrong1">kho.append("X9")</button>
+      <button class="btn quiz-opt" data-ans="right">kho.insert(1, "X9")</button>
+      <button class="btn quiz-opt" data-ans="wrong2">kho.pop(1)</button>
+    </div>
+    <span id="quizFb" class="quiz-fb"></span>
+  </footer>
+</div>
+
+<script>
+const COLORS = ['#0284c7','#7c3aed','#db2777','#d97706','#059669','#e11d48','#4f46e5','#0d9488'];
+const INITIAL = [
+  {id:'A1', color:COLORS[0]},
+  {id:'B2', color:COLORS[1]},
+  {id:'C3', color:COLORS[2]},
+  {id:'D4', color:COLORS[3]}
+];
+
+let list = structuredClone(INITIAL);
+let op = 'scan';
+let steps = [];
+let stepIdx = 0;
+let playing = false;
+let timer = null;
+let prediction = '';
+let soundOn = true;
+
+const $ = s => document.querySelector(s);
+const scene = $('#scene');
+const cratesLayer = $('#cratesLayer');
+const indexSlots = $('#indexSlots');
+const rollers = $('#rollers');
+
+// Web Audio API synthesizer (offline, no external assets)
+let audioCtx = null;
+function beep(freq=520, dur=0.11, type='sine', vol=0.08){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.value = vol;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }catch(_){}
+}
+function whistle(){ beep(1480,0.09,'triangle',0.07); setTimeout(()=>beep(1760,0.13,'triangle',0.07),95); }
+
+// Static conveyor rollers & index slots
+function buildTrack(){
+  rollers.innerHTML = '';
+  for(let x=205;x<=990;x+=48){
+    rollers.innerHTML += `<circle cx="${x}" cy="318" r="9" fill="#64748b" stroke="#0f172a" stroke-width="2"/>`;
+  }
+  indexSlots.innerHTML = '';
+  for(let i=0;i<8;i++){
+    const x = slotX(i);
+    indexSlots.innerHTML += `
+      <rect x="${x-38}" y="352" width="76" height="42" rx="8" fill="#162942" stroke="#33537a" stroke-width="1.5"/>
+      <text x="${x}" y="379" text-anchor="middle" fill="#93c5fd" font-family="Consolas,monospace" font-size="16" font-weight="700">[${i}]</text>`;
+  }
+}
+function slotX(i){ return 245 + i * 102; }
+
+function renderCrates(highlightIdx=-1, liftIdx=-1, liftY=0, extraCrate=null, shiftMap={}){
+  cratesLayer.innerHTML = '';
+  list.forEach((item, i)=>{
+    const dx = shiftMap[i] || 0;
+    const x = slotX(i) + dx;
+    const y = (i === liftIdx) ? 236 + liftY : 236;
+    const active = i === highlightIdx;
+    cratesLayer.innerHTML += `
+      <g transform="translate(${x},${y})">
+        <rect x="-39" y="-36" width="78" height="72" rx="12" fill="${item.color}" stroke="${active?'#fef08a':'#e2e8f0'}" stroke-width="${active?4:2}"/>
+        <text x="0" y="7" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="22" font-weight="900">${item.id}</text>
+      </g>`;
+  });
+  if(extraCrate){
+    cratesLayer.innerHTML += `
+      <g transform="translate(${extraCrate.x},${extraCrate.y})">
+        <rect x="-39" y="-36" width="78" height="72" rx="12" fill="${extraCrate.color}" stroke="#fde047" stroke-width="3.5" stroke-dasharray="6 3"/>
+        <text x="0" y="7" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="22" font-weight="900">${extraCrate.id}</text>
+      </g>`;
+  }
+  $('#lenChip').textContent = list.length;
+  $('#listReadout').textContent = `kho = [${list.map(d=>`'${d.id}'`).join(', ')}]`;
+}
+
+function setBarrier(open){
+  $('#barrierArm').setAttribute('transform', open ? 'rotate(-68)' : 'rotate(0)');
+}
+
+function setLaser(x, visible){
+  const beam = $('#laserBeam');
+  if(!visible){ beam.setAttribute('opacity','0'); return; }
+  beam.setAttribute('points', `${x},112 ${x-46},304 ${x+46},304`);
+  beam.setAttribute('opacity','0.85');
+}
+
+function buildSteps(){
+  const val = ($('#valInput').value.trim() || 'X9').toUpperCase();
+  const idx = Math.max(0, Math.min(list.length, Number($('#idxInput').value) || 0));
+  const s = [];
+
+  if(op === 'scan'){
+    const targetIdx = Math.min(idx, Math.max(0, list.length-1));
+    for(let i=0;i<=targetIdx;i++){
+      const found = i === targetIdx;
+      s.push({
+        tag:'LASER', code:`kho.index("${list[i]?.id ?? val}")  # kiểm tra [${i}]`,
+        text: found ? `Drone soi sáng đúng kiện tại chỉ số ${i}.` : `Drone quét qua rãnh [${i}].`,
+        droneX: slotX(i), laser:true, hi:i, counter:i, sound:'laser'
+      });
+    }
+  }else if(op === 'append'){
+    const i = list.length;
+    s.push({tag:'CÒI', code:`kho.append("${val}")  # mở rào nối cuối`, text:'Đội trưởng huýt còi, mở rào chắn nối cuối.', barrier:true, whistle:true, extra:{x:115,y:236,id:val,color:COLORS[i%COLORS.length]}, counter:i});
+    s.push({tag:'APPEND', code:`kho.append("${val}")  # đặt vào [${i}]`, text:`Kiện ${val} trượt vào cuối danh sách [${i}].`, barrier:false, commit:{type:'append',id:val,color:COLORS[i%COLORS.length]}, hi:i, counter:i+1, sound:'chime'});
+  }else if(op === 'insert'){
+    const pos = Math.min(idx, list.length);
+    const shift = {};
+    for(let i=pos;i<list.length;i++) shift[i] = 52;
+    s.push({tag:'CÒI', code:`kho.insert(${pos}, "${val}")  # đẩy sang phải`, text:`Đội trưởng mở rào, đẩy từ [${pos}] sang phải.`, barrier:true, whistle:true, shift, extra:{x:115,y:236,id:val,color:COLORS[pos%COLORS.length]}, counter:pos});
+    s.push({tag:'INSERT', code:`kho.insert(${pos}, "${val}")  # chèn [${pos}]`, text:`Kiện ${val} khớp vào rãnh [${pos}].`, barrier:false, commit:{type:'insert',pos,id:val,color:COLORS[pos%COLORS.length]}, hi:pos, counter:pos+1, sound:'chime'});
+  }else if(op === 'pop'){
+    if(!list.length) return [];
+    const pos = Math.min(idx, list.length-1);
+    s.push({tag:'CẨU', code:`kho.pop(${pos})  # gắp kiện [${pos}]`, text:`Cần cẩu gắp kiện ${list[pos].id} khỏi băng chuyền.`, craneX:slotX(pos), liftIdx:pos, liftY:-115, counter:pos, sound:'crane'});
+    s.push({tag:'POP', code:`kho.pop(${pos})  # khép rãnh`, text:'Phần còn lại trượt khép lại.', craneX:slotX(pos), commit:{type:'pop',pos}, counter:pos, sound:'chime'});
+  }else if(op === 'remove'){
+    const found = list.findIndex(d=>d.id === val);
+    const pos = found >= 0 ? found : Math.min(idx, Math.max(0, list.length-1));
+    if(!list.length) return [];
+    s.push({tag:'LASER', code:`kho.remove("${list[pos].id}")  # khóa mục tiêu`, text:`Drone khóa mục tiêu ${list[pos].id} tại [${pos}].`, droneX:slotX(pos), laser:true, hi:pos, counter:pos, sound:'laser'});
+    s.push({tag:'REMOVE', code:`kho.remove("${list[pos].id}")  # gắp & khép`, text:'Cần cẩu đưa kiện ra ngoài, rãnh tự khép.', craneX:slotX(pos), liftIdx:pos, liftY:-115, commit:{type:'remove',pos}, counter:pos, sound:'chime'});
+  }else if(op === 'traverse'){
+    for(let i=0;i<list.length;i++){
+      s.push({tag:'TUẦN TRA', code:`for k in kho:  # duyệt [${i}] = ${list[i].id}`, text:`Xe tuần tra duyệt phần tử [${i}] và tăng bộ đếm.`, cartX:slotX(i), hi:i, counter:i+1, sound:'tick'});
+    }
+  }else if(op === 'reverse'){
+    s.push({tag:'REVERSE', code:`kho.reverse()  # đảo chiều băng chuyền`, text:'Băng chuyền đảo chiều toàn bộ kiện hàng.', commit:{type:'reverse'}, counter:list.length, sound:'reverse'});
+  }
+  return s;
+}
+
+function applyStep(st){
+  if(!st) return;
+  if(st.whistle) whistle();
+  if(st.sound === 'laser') beep(880,0.08,'sawtooth',0.04);
+  if(st.sound === 'crane') beep(300,0.16,'square',0.04);
+  if(st.sound === 'tick') beep(620,0.05,'sine',0.05);
+  if(st.sound === 'reverse') { beep(540,0.09,'triangle',0.06); setTimeout(()=>beep(380,0.14,'triangle',0.06),95); }
+  if(st.sound === 'chime') { beep(660,0.08,'sine',0.06); setTimeout(()=>beep(990,0.14,'sine',0.06),80); }
+
+  if(typeof st.barrier === 'boolean') setBarrier(st.barrier);
+  if(typeof st.droneX === 'number') $('#drone').setAttribute('transform', `translate(${st.droneX},92)`);
+  setLaser(st.droneX || 500, !!st.laser);
+  if(typeof st.craneX === 'number'){
+    $('#craneCarriage').setAttribute('transform', `translate(${st.craneX - 500},0)`);
+    const h = st.liftIdx !== undefined ? 120 : 65;
+    $('#craneCable').setAttribute('y2', h);
+  }
+  if(typeof st.cartX === 'number') $('#patrolCart').setAttribute('transform', `translate(${st.cartX},398)`);
+
+  if(st.commit){
+    if(st.commit.type === 'append') list.push({id:st.commit.id, color:st.commit.color});
+    if(st.commit.type === 'insert') list.splice(st.commit.pos, 0, {id:st.commit.id, color:st.commit.color});
+    if(st.commit.type === 'pop' || st.commit.type === 'remove') list.splice(st.commit.pos, 1);
+    if(st.commit.type === 'reverse') list.reverse();
+  }
+
+  renderCrates(st.hi ?? -1, st.liftIdx ?? -1, st.liftY ?? 0, st.extra || null, st.shift || {});
+  $('#counter').textContent = st.counter ?? 0;
+  $('#codeLine').textContent = st.code;
+  $('#captionTag').textContent = st.tag;
+  $('#captionText').textContent = st.text;
+}
+
+function stopPlay(){ playing = false; clearTimeout(timer); $('#btnPlay').textContent = '▶ Play'; }
+
+function stepOnce(){
+  if(!steps.length) steps = buildSteps();
+  if(stepIdx >= steps.length){ stopPlay(); checkPrediction(); return; }
+  applyStep(steps[stepIdx++]);
+}
+
+function playLoop(){
+  if(!playing) return;
+  if(stepIdx >= steps.length){ stopPlay(); checkPrediction(); return; }
+  stepOnce();
+  const speed = Number($('#speedRange').value) || 1;
+  timer = setTimeout(playLoop, Math.round(780 / speed));
+}
+
+function checkPrediction(){
+  if(!prediction) return;
+  const p = prediction.trim().toUpperCase();
+  const codes = list.map(d=>d.id);
+  const hit = codes.includes(p) || (op === 'scan' && Number(p) === Math.min(Number($('#idxInput').value)||0, list.length-1));
+  $('#predictBadge').textContent = hit ? `Khớp dự đoán: "${prediction}"!` : `Kết quả hiện tại: [${codes.join(', ')}] (dự đoán: "${prediction}").`;
+}
+
+function resetLab(){
+  stopPlay();
+  list = structuredClone(INITIAL);
+  steps = [];
+  stepIdx = 0;
+  setBarrier(false);
+  setLaser(500, false);
+  $('#drone').setAttribute('transform','translate(500,92)');
+  $('#craneCarriage').setAttribute('transform','translate(0,0)');
+  $('#patrolCart').setAttribute('transform','translate(220,398)');
+  $('#counter').textContent = '0';
+  $('#captionTag').textContent = 'SẴN SÀNG';
+  $('#captionText').textContent = 'Đã khôi phục danh sách ban đầu. Hãy dự đoán trước rồi chạy.';
+  renderCrates();
+}
+
+// Events
+document.querySelectorAll('.op-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.op-btn').forEach(x=>x.setAttribute('aria-selected','false'));
+    b.setAttribute('aria-selected','true');
+    op = b.dataset.op;
+    stopPlay(); steps = []; stepIdx = 0;
+    $('#codeLine').textContent = `kho.${op}(...)`;
+  });
+});
+$('#btnPredict').addEventListener('click', ()=>{
+  prediction = $('#guessInput').value.trim();
+  $('#predictBadge').textContent = prediction ? `Đã lưu dự đoán: "${prediction}".` : 'Nhập vị trí hoặc mã trước.';
+});
+$('#btnPlay').addEventListener('click', ()=>{
+  if(playing){ stopPlay(); return; }
+  if(!steps.length || stepIdx >= steps.length){ steps = buildSteps(); stepIdx = 0; }
+  playing = true; $('#btnPlay').textContent = '⏸ Pause';
+  playLoop();
+});
+$('#btnStep').addEventListener('click', ()=>{ stopPlay(); stepOnce(); });
+$('#btnReset').addEventListener('click', resetLab);
+$('#speedRange').addEventListener('input', e=> $('#speedVal').textContent = `${e.target.value}x`);
+$('#btnSound').addEventListener('click', ()=>{
+  soundOn = !soundOn;
+  $('#btnSound').classList.toggle('active', soundOn);
+  $('#btnSound').textContent = soundOn ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+});
+$('#btnReplayAudio').addEventListener('click', ()=>{
+  whistle();
+  $('#captionText').scrollIntoView?.({block:'nearest'});
+});
+document.querySelectorAll('.quiz-opt').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const ok = btn.dataset.ans === 'right';
+    $('#quizFb').textContent = ok
+      ? 'Chính xác! insert(1, "X9") chèn đúng chỉ số 1 và đẩy "B2" sang phải.'
+      : 'Chưa đúng: append nối cuối, pop(1) xóa chỉ số 1.';
+    $('#quizFb').style.color = ok ? 'var(--emerald)' : 'var(--rose)';
+    beep(ok ? 880 : 260, 0.16, 'triangle', 0.07);
+  });
+});
+
+buildTrack();
+renderCrates();
+</script>
+<a href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:2147483647;background:#123553;color:white;padding:9px 13px;border:1px solid #fff;border-radius:9px;font:600 13px Arial;text-decoration:none;box-shadow:0 2px 8px #0004">← Kho học liệu</a></body>
+</html>
